@@ -396,7 +396,33 @@ nav.bottom button .ic{font-size:1rem}
 nav.bottom button.on{color:var(--accent)}
 nav.bottom button.on .ic{color:var(--accent)}
 }
-@media print{header.top,nav.bottom,.toolbar,footer.site,.backbar{display:none}main{padding-bottom:1rem}}
+.favbtn{width:2.7rem;height:2.7rem;min-height:2.7rem;border-radius:999px;background:var(--surface2);color:var(--dim);font-size:1.3rem;line-height:1;display:inline-grid;place-items:center;flex-shrink:0}
+.favbtn:hover{color:var(--gold)}
+.favbtn.on{color:#8a5a00;background:var(--gold-bg);box-shadow:inset 0 0 0 1.5px var(--gold)}
+:root[data-theme="dark"] .favbtn.on{color:var(--gold)}
+.favbtn.small{width:2.45rem;height:2.45rem;min-height:2.45rem;font-size:1.12rem}
+.favline{display:flex;gap:.6rem;align-items:flex-start}
+.favline>.grow{flex:1;min-width:0}
+ol.ans li{display:flex;gap:.55rem;align-items:flex-start}
+ol.ans .ans-text{flex:1;min-width:0}
+.subq{display:flex;gap:.5rem;align-items:flex-start}
+.subq>.grow{flex:1;min-width:0}
+.words li{display:flex;gap:.6rem;align-items:flex-start}
+.words .grow{flex:1;min-width:0}
+.favitem{background:var(--surface);border:1px solid var(--border);border-radius:1.1rem;padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
+.favsrc{color:var(--dim);font-size:.93rem;font-weight:600}
+.favbody{margin-top:.55rem;font-size:1.06rem;line-height:1.8;overflow-wrap:break-word}
+.favbody p+p{margin-top:.45rem}
+.favgroup{margin-top:1.6rem}
+@media(max-width:900px){
+ .favbtn{width:2.6rem;height:2.6rem;min-height:2.6rem}
+ .favbtn.small{width:2.45rem;height:2.45rem;min-height:2.45rem}
+ .favitem{border:none;border-radius:1.05rem;padding:1rem 1.05rem}
+ .favbody{font-size:1.02rem;line-height:1.85}
+ nav.bottom .inner{grid-template-columns:repeat(7,1fr)}
+ nav.bottom button{font-size:.68rem}
+}
+@media print{header.top,nav.bottom,.toolbar,footer.site,.backbar,.favbtn{display:none}main{padding-bottom:1rem}}
 </style>
 </head>
 <body>
@@ -2057,7 +2083,7 @@ function analysisHTML(){
   h+='<section class="card"><h3 style="font-size:1.45rem">১ · কিতাবভিত্তিক ২০ বছরের হিসাব</h3><p class="dim" style="margin-top:.4rem">উপপ্রশ্ন মানে প্রশ্নের ভেতরের ছোট ছোট অংশ; পুনরাবৃত্ত মানে আগের বছরগুলোতে আসা প্রশ্ন আবার এসেছে। পুনরাবৃত্তি যত বেশি, পুরনো প্রশ্ন পড়া তত লাভজনক।</p><div class="stack-sm" style="margin-top:1rem">';
   ANA_STATS.forEach(function(s,i){
     var pct=Math.round(s.rep/s.sub*100);
-    h+='<div class="boxline"><div class="row"><b style="font-size:1.15rem">'+esc(s.kitab)+'</b><span class="tag">উপপ্রশ্ন '+bn(s.sub)+'</span><span class="tag gold">পুনরাবৃত্ত '+bn(s.rep)+' ('+bn(pct)+'%)</span></div>';
+    h+='<div class="boxline"><div class="row"><b style="font-size:1.15rem">'+esc(s.kitab)+'</b><span class="tag">উপপ্রশ্ন '+bn(s.sub)+'</span><span class="tag gold">পুনরাবৃত্ত '+bn(s.rep)+' ('+bn(pct)+'%)</span><span style="flex:1"></span>'+favBtn("anastat:"+i,s.kitab+" — ২০ বছরের হিসাব",true)+"</div>";
     h+='<p class="small" style="margin-top:.45rem">'+esc(s.note)+'</p><div class="acc-list two" style="margin-top:.7rem">';
     s.top.forEach(function(t,j){h+=anaCardAcc("stat"+i+"-"+j,t[0],t[1],t[2]);});
     h+="</div></div>";
@@ -2066,12 +2092,12 @@ function analysisHTML(){
   /* ২) মাগাযী */
   h+='<section class="card"><h3 style="font-size:1.45rem">২ · মাগাযীর ছক</h3><p class="dim" style="margin-top:.4rem">বুখারী ২য় পত্রে মাগাযী থেকে প্রতি বছর ২টি প্রশ্ন আসে। আগে এক ছকে সব গাযওয়া, তারপর প্রতিটির বিস্তারিত কার্ড।</p>';
   h+='<div class="dtable" style="margin-top:1rem"><div class="drow dhead"><span>গাযওয়া</span><span>সন</span><span>কারণ</span><span>দুই পক্ষের সংখ্যা</span><span>ফলাফল</span></div>';
-  MAGHAZI.forEach(function(m){
-    h+='<div class="drow"><span><b>'+esc(m.name)+'</b></span><span>'+esc(m.year)+'</span><span>'+esc(m.cause)+'</span><span>'+esc(m.nums)+'</span><span>'+esc(m.result)+"</span></div>";
+  MAGHAZI.forEach(function(m,mi){
+    h+='<div class="drow"><span class="favline"><b class="grow">'+esc(m.name)+"</b>"+favBtn("mag:"+mi,"মাগাযী: "+m.name,true)+'</span><span>'+esc(m.year)+'</span><span>'+esc(m.cause)+'</span><span>'+esc(m.nums)+'</span><span>'+esc(m.result)+"</span></div>";
   });
   h+='</div><div class="acc-list two" style="margin-top:1rem">';
   MAGHAZI.forEach(function(m,i){
-    var body='<div class="qcard" style="box-shadow:none"><h3 class="qtitle" style="margin-top:0">'+esc(m.name)+' <span class="tag gold">'+esc(m.freq)+'</span></h3>';
+    var body='<div class="qcard" style="box-shadow:none"><div class="favline"><h3 class="qtitle grow" style="margin-top:0">'+esc(m.name)+' <span class="tag gold">'+esc(m.freq)+"</span></h3>"+favBtn("mag:"+i,"মাগাযী: "+m.name)+"</div>";
     body+='<p style="margin-top:.5rem"><b>সন:</b> '+esc(m.year)+' · <b>কারণ:</b> '+esc(m.cause)+'</p>';
     body+='<p style="margin-top:.4rem"><b>সংখ্যা:</b> '+esc(m.nums)+' · <b>ফলাফল:</b> '+esc(m.result)+'</p>';
     body+='<ul class="plain">'+m.detail.map(function(d){return "<li>• "+esc(d)+"</li>";}).join("")+"</ul></div>";
@@ -2090,14 +2116,14 @@ function analysisHTML(){
   var topDefs=DEFS.filter(function(d){return DEF_FREQ[d.id];}).sort(function(a,b){return DEF_FREQ[b.id]-DEF_FREQ[a.id];});
   h+='<section class="card"><h3 style="font-size:1.45rem">৩ · সবচেয়ে বেশি আসা সংজ্ঞা</h3><p class="dim" style="margin-top:.4rem">সংজ্ঞা ট্যাবেও এই বার-চিহ্ন যোগ করা হয়েছে, বেশি আসাগুলো সবার আগে দেখানো হয়।</p><div class="acc-list two" style="margin-top:1rem">';
   topDefs.forEach(function(d,i){
-    var body='<div class="qcard" style="box-shadow:none"><p class="arabic" style="font-size:1.7rem;line-height:1.7">مَا مَعْنَى '+esc(d.arabic)+' لُغَةً وَشَرْعًا؟</p><h3 class="qtitle">'+esc(d.term)+'</h3><p style="margin-top:.6rem"><b>লুগাতান:</b> '+esc(d.lugat)+'</p><p style="margin-top:.4rem"><b>শারআন:</b> '+esc(d.shariah)+'</p><div class="row" style="margin-top:.9rem"><button type="button" class="btn primary" data-act="nav" data-view="defs">সব সংজ্ঞা পড়ুন</button></div></div>';
+    var body='<div class="qcard" style="box-shadow:none"><p class="arabic" style="font-size:1.7rem;line-height:1.7">مَا مَعْنَى '+esc(d.arabic)+' لُغَةً وَشَرْعًا؟</p><div class="favline"><h3 class="qtitle grow">'+esc(d.term)+"</h3>"+favBtn("def:"+d.id,"সংজ্ঞা: "+d.term)+"</div>"+'<p style="margin-top:.6rem"><b>লুগাতান:</b> '+esc(d.lugat)+'</p><p style="margin-top:.4rem"><b>শারআন:</b> '+esc(d.shariah)+'</p><div class="row" style="margin-top:.9rem"><button type="button" class="btn primary" data-act="nav" data-view="defs">সব সংজ্ঞা পড়ুন</button></div></div>';
     h+=anaAccHTML("def"+i,esc(d.term)+' <span class="tag gold">'+bn(DEF_FREQ[d.id])+' বার</span>',esc(d.shariah),body);
   });
   h+="</div></section>";
   /* ৪) ইখতিলাফ ১৮ */
   h+='<section class="card"><h3 style="font-size:1.45rem">৪ · ইখতিলাফের ১৮ মাসআলা</h3><p class="dim" style="margin-top:.4rem">হানাফী মাযহাব অনুযায়ী সাজানো — মত, দলিল ও জবাব একসঙ্গে। মাসআলায় চাপ দিলে উত্তর খুলবে।</p><div class="acc-list two" style="margin-top:1rem">';
   ANA_IKHT.forEach(function(r,i){
-    var body='<div class="qcard" style="box-shadow:none"><h3 class="qtitle" style="margin-top:0">'+esc(r[0])+(r[1]?' <span class="tag gold">'+bn(r[1])+' বার</span>':"")+"</h3>";
+    var body='<div class="qcard" style="box-shadow:none"><div class="favline"><h3 class="qtitle grow" style="margin-top:0">'+esc(r[0])+(r[1]?' <span class="tag gold">'+bn(r[1])+' বার</span>':"")+"</h3>"+favBtn("anaikht:"+i,"ইখতিলাফ: "+r[0])+"</div>";
     body+='<p style="margin-top:.6rem"><b>হানাফী মত:</b> '+esc(r[2])+'</p><p style="margin-top:.4rem"><b>অন্য মাযহাব:</b> '+esc(r[3])+'</p><p style="margin-top:.4rem"><b>দলিল ও জবাব:</b> '+esc(r[4])+"</p></div>";
     if(r[5]&&cardById(r[5]))body+=cardHTML(cardById(r[5]),null,"ana");
     h+=anaAccHTML("ik"+i,esc(r[0])+(r[1]?' <span class="tag gold">'+bn(r[1])+' বার</span>':""),"হানাফী: "+esc(r[2]),body);
@@ -2106,10 +2132,10 @@ function analysisHTML(){
   /* ৫) লেখক ও কিতাব পরিচিতি */
   h+='<section class="card"><h3 style="font-size:1.45rem">৫ · লেখক ও কিতাব পরিচিতি</h3><p class="dim" style="margin-top:.4rem">বেশি আসা: ইমাম মুসলিমের জীবনী ৭ বার, সহীহ মুসলিমের বৈশিষ্ট্য ৪ বার, মুয়াত্তা মুহাম্মদের বৈশিষ্ট্য ৩ বার, ইমাম তহাবীর জীবনী ২ বার।</p>';
   h+='<div class="dtable" style="margin-top:1rem"><div class="drow dhead c3"><span>কিতাব</span><span>লেখক</span><span>হাদীস সংখ্যা</span></div>';
-  AUTHORS.forEach(function(a){h+='<div class="drow c3"><span><b>'+esc(a.kitab)+'</b></span><span>'+esc(a.author)+'</span><span>'+esc(a.count)+"</span></div>";});
+  AUTHORS.forEach(function(a,ai){h+='<div class="drow c3"><span class="favline"><b class="grow">'+esc(a.kitab)+"</b>"+favBtn("author:"+ai,"কিতাব পরিচিতি: "+a.kitab,true)+'</span><span>'+esc(a.author)+'</span><span>'+esc(a.count)+"</span></div>";});
   h+='</div><div class="acc-list two" style="margin-top:1rem">';
   AUTHORS.forEach(function(a,i){
-    var body='<div class="qcard" style="box-shadow:none"><h3 class="qtitle" style="margin-top:0">'+esc(a.kitab)+'</h3>';
+    var body='<div class="qcard" style="box-shadow:none"><div class="favline"><h3 class="qtitle grow" style="margin-top:0">'+esc(a.kitab)+"</h3>"+favBtn("author:"+i,"কিতাব পরিচিতি: "+a.kitab)+"</div>";
     body+='<p style="margin-top:.5rem"><b>লেখক:</b> '+esc(a.author)+'</p>';
     body+='<p style="margin-top:.4rem"><b>পূর্ণ নাম:</b> '+esc(a.full)+'</p>';
     body+='<p style="margin-top:.4rem"><b>হাদীস সংখ্যা:</b> '+esc(a.count)+'</p>';
@@ -2121,27 +2147,27 @@ function analysisHTML(){
   });
   h+='</div><h4 style="margin-top:1.2rem">ইমামদের সময়রেখা — কে কার ছাত্র</h4>';
   h+='<p class="boxline" style="margin-top:.6rem">মালেক (মদিনা) → মুহাম্মদ ইবনে হাসান তাঁর ছাত্র, আবার আবূ হানিফারও ছাত্র। বুখারী → মুসলিম ও তিরমিযী তাঁর ছাত্র; আবূ দাউদ ও নাসায়ীও এই ধারার। তহাবী সবার পরে (৩য়–৪র্থ হিজরি শতক), মুযানীর মাধ্যমে শাফেয়ির ধারা পেয়েছেন।</p>';
-  h+='<ul class="plain">'+TIMELINE.map(function(t){return '<li class="boxline"><b>'+esc(t[0])+'</b> — '+esc(t[1])+"</li>";}).join("")+"</ul></section>";
+  h+='<ul class="plain">'+TIMELINE.map(function(t,ti){return '<li class="boxline favline"><span class="grow"><b>'+esc(t[0])+'</b> — '+esc(t[1])+"</span>"+favBtn("timeline:"+ti,t[0],true)+"</li>";}).join("")+"</ul></section>";
   /* ৬) কোন অধ্যায় কত বছর */
   h+='<section class="card"><h3 style="font-size:1.45rem">৬ · কোন অধ্যায় কত বছর এসেছে</h3><p class="dim" style="margin-top:.4rem">যে অধ্যায় যত বেশি বছর এসেছে, সেটি তত আগে পড়ুন।</p>';
   h+='<div class="dtable" style="margin-top:1rem"><div class="drow dhead c3"><span>কিতাব</span><span>অধ্যায়</span><span>কত বছর</span></div>';
-  CHAPTER_YEARS.forEach(function(r){h+='<div class="drow c3"><span><b>'+esc(r[0])+'</b></span><span>'+esc(r[1])+'</span><span><span class="tag gold">'+esc(r[2])+"</span></span></div>";});
+  CHAPTER_YEARS.forEach(function(r,ri){h+='<div class="drow c3"><span><b>'+esc(r[0])+'</b></span><span>'+esc(r[1])+'</span><span class="favline"><span class="grow"><span class="tag gold">'+esc(r[2])+"</span></span>"+favBtn("chapteryear:"+ri,r[0]+" — "+r[1],true)+"</span></div>";});
   h+="</div></section>";
   /* ৭) কী আগে পড়বেন — টিক */
   h+='<section class="card"><h3 style="font-size:1.45rem">৭ · কী আগে পড়বেন — টিক দিয়ে রাখুন</h3><p class="dim" style="margin-top:.4rem">পড়া শেষ হলে টিক দিন; টিক এই ব্রাউজারেই সেভ থাকে।</p>';
   CHECK_TIERS.forEach(function(tier,ti){
     var done=tier[1].filter(function(x){return progress.checks["t"+ti+":"+x];}).length;
     h+='<div class="tier"><h4>'+esc(tier[0])+' <span class="tag">'+bn(done)+"/"+bn(tier[1].length)+'</span></h4><div class="checkgrid">';
-    tier[1].forEach(function(x){
+    tier[1].forEach(function(x,xi){
       var key="t"+ti+":"+x;
-      h+='<label class="checkline"><input type="checkbox" data-check="'+esc(key)+'"'+(progress.checks[key]?" checked":"")+"> "+esc(x)+"</label>";
+      h+='<div class="favline"><label class="checkline" style="flex:1"><input type="checkbox" data-check="'+esc(key)+'"'+(progress.checks[key]?" checked":"")+"> "+esc(x)+"</label>"+favBtn("check:"+ti+":"+xi,x,true)+"</div>";
     });
     h+="</div></div>";
   });
   h+="</section>";
   /* ৮) এক মাসআলা অনেক কিতাব */
   h+='<section class="card"><h3 style="font-size:1.45rem">৮ · এক মাসআলা, অনেক কিতাব</h3><p class="dim" style="margin-top:.4rem">মোট ৭৪টি বিষয় অন্তত ৩টি পরীক্ষায় এসেছে। নিচেরগুলো সবচেয়ে বেশি ঘুরে আসে — একবার পড়লে অনেক পত্রে কাজে লাগবে। বিষয়ে চাপ দিলেই উত্তর খুলবে।</p><div class="acc-list two" style="margin-top:1rem">';
-  JOINT_STATS.forEach(function(j,i){h+=anaAccHTML("joint"+i,esc(j[0])+' <span class="tag gold">'+esc(j[1])+"</span>","",cardById(j[2])?cardHTML(cardById(j[2]),null,"ana"):"");});
+  JOINT_STATS.forEach(function(j,i){h+=anaAccHTML("joint"+i,esc(j[0])+' <span class="tag gold">'+esc(j[1])+"</span>","",'<div class="row" style="margin-bottom:.6rem">'+favBtn("jointstat:"+i,j[0],true)+'<span class="small dim">এই বিষয়টা ফেভারিটে সেভ করুন</span></div>'+(cardById(j[2])?cardHTML(cardById(j[2]),null,"ana"):""));});
   h+="</div></section>";
   /* ৯) নম্বর বণ্টন */
   h+='<section class="card"><h3 style="font-size:1.45rem">৯ · নম্বর বণ্টনে কিতাবভিত্তিক হিসাব</h3>';
@@ -2223,8 +2249,8 @@ var IKHT_CARD={"আমিন":"m1-26-3","রাফউল ইয়াদাই�
 
 /* progress + theme (localStorage) */
 var PKEY="taakmil-gh-progress-v1";
-var progress={cards:{},defs:{},days:{},checks:{}};
-try{var saved=JSON.parse(localStorage.getItem(PKEY)||"null");if(saved&&typeof saved==="object"){progress.cards=saved.cards||{};progress.defs=saved.defs||{};progress.days=saved.days||{};progress.checks=saved.checks||{};}}catch(e){}
+var progress={cards:{},defs:{},days:{},checks:{},favs:{}};
+try{var saved=JSON.parse(localStorage.getItem(PKEY)||"null");if(saved&&typeof saved==="object"){progress.cards=saved.cards||{};progress.defs=saved.defs||{};progress.days=saved.days||{};progress.checks=saved.checks||{};progress.favs=saved.favs||{};}}catch(e){}
 function saveProgress(){try{localStorage.setItem(PKEY,JSON.stringify(progress));}catch(e){}}
 var theme=document.documentElement.dataset.theme==="dark"?"dark":"light";
 function applyTheme(){document.documentElement.dataset.theme=theme;try{localStorage.setItem("taakmil-theme",theme);}catch(e){}
@@ -2245,7 +2271,7 @@ function pairFor(day){var i=day<=15?(day-11)*2:(day-16)*2;return [KITABS[i],KITA
 
 var today=dhakaToday(), todayStudy=studyDayOf(today);
 var state={view:"home",day:todayStudy||1,kitab:KITABS[0].id,year:2026,summaryKitab:KITABS[0].id,
-  search:"",defSearch:"",wordSearch:"",hideDefs:false,revealed:{},highlightDef:"",sugOpen:"",anaOpen:"",menuOpen:false,lessonOpen:false};
+  search:"",defSearch:"",wordSearch:"",hideDefs:false,revealed:{},highlightDef:"",sugOpen:"",anaOpen:"",menuOpen:false,lessonOpen:false,favFilter:"all",favType:"all"};
 var G={harakat:true,tarjuma:true,mukhostho:true,level:"short",answer:true};
 var cardUI={}, revOpen={};
 function ui(uid){if(!cardUI[uid])cardUI[uid]={level:G.level,answer:true};return cardUI[uid];}
@@ -2255,6 +2281,222 @@ function weakDefs(){return DEFS.filter(function(d){return progress.defs[d.id]===
 function kitabStats(id){var list=CARDS.filter(function(c){return c.kitab===id;});
   return{total:list.length,known:list.filter(function(c){return progress.cards[c.id]==="known";}).length,
          weak:list.filter(function(c){return progress.cards[c.id]==="weak";}).length};}
+
+/* ===== ফেভারিট (★ সেভ): যেকোনো প্রশ্ন, অংশ, সংজ্ঞা, শব্দ, বিষয় — এক জায়গায় জমা, পরীক্ষার আগের রাতে এক নজরে ===== */
+var favOpen={};
+function favCount(){return Object.keys(progress.favs||{}).length;}
+function isFav(key){return !!(progress.favs&&progress.favs[key]);}
+function favBtn(key,label,small){
+  var on=isFav(key);
+  return '<button type="button" class="favbtn'+(small?" small":"")+(on?" on":"")+'" data-act="fav" data-favkey="'+esc(key)+'" aria-pressed="'+on+'" aria-label="'+esc((on?"ফেভারিট থেকে বাদ দিন: ":"ফেভারিটে সেভ করুন: ")+label)+'" title="'+(on?"সেভ করা আছে — আবার চাপ দিলে বাদ যাবে":"ফেভারিটে সেভ করুন")+'">'+(on?"★":"☆")+"</button>";
+}
+function cardSource(c){
+  var base=kitabName(c.kitab);
+  if(c.id.indexOf("ana-")===0)return base+" · বিশ্লেষণ";
+  if(c.id.indexOf("sug-")===0)return base+" · সাজেশন-বিশেষ উত্তর";
+  var list=cardsOf(c.kitab,c.year),idx=list.findIndex(function(x){return x.id===c.id;});
+  return base+" · "+bnYear(c.year)+" সাল"+(idx>=0?" · প্রশ্ন "+bn(idx+1):"");
+}
+function partLabel(text,i){
+  var m=String(text||"").match(/^\(([ا-يকখগ])\)/);
+  return m?"অংশ ("+m[1]+")":"উত্তর পয়েন্ট "+bn(i+1);
+}
+function favResolve(key){
+  var val=(progress.favs&&progress.favs[key])||{};
+  var parts=String(key).split(":"),kind=parts[0];
+  function item(o){o.key=key;o.savedAt=val.t||0;return o;}
+  if(kind==="card"||kind==="part"||kind==="qpart"||kind==="sec"||kind==="tarkib"){
+    var c=cardById(parts[1]);if(!c)return null;
+    var src=cardSource(c);
+    if(kind==="card")return item({kitab:c.kitab,type:"প্রশ্ন",title:c.topic,source:src,
+      body:(c.summary||"")+(c.mone?"\nমনে রাখুন: "+c.mone:""),cardId:c.id});
+    if(kind==="part"){
+      var arr=(parts[2]==="full"&&c.full&&c.full.length)?c.full:c.short,idx=Number(parts[3]);
+      if(!arr[idx])return null;
+      return item({kitab:c.kitab,type:"প্রশ্নের অংশ",title:c.topic+" — "+partLabel(arr[idx],idx),
+        source:src+" · "+partLabel(arr[idx],idx)+" · "+(parts[2]==="full"?"পরিপূর্ণ":"সংক্ষিপ্ত")+" উত্তর",
+        body:arr[idx],cardId:c.id});
+    }
+    if(kind==="qpart"){
+      var qp=c.question.split(/(?=\([ا-يকখগ]\)\s)/).filter(function(x){return x.trim();}),qi=Number(parts[2]);
+      if(!qp[qi])return null;
+      var m=qp[qi].match(/^\(([ا-يকখগ])\)/);
+      var ans=m?c.short.filter(function(a){return a.indexOf("("+m[1]+")")===0;}):[];
+      return item({kitab:c.kitab,type:"প্রশ্নের অংশ",title:c.topic+" — "+partLabel(qp[qi],qi),
+        source:src+" · "+partLabel(qp[qi],qi),
+        body:qp[qi].trim()+(ans.length?"\nউত্তর: "+ans.join(" "):""),cardId:c.id});
+    }
+    if(kind==="tarkib"){
+      var tk=(TARKIB[c.id]||[])[Number(parts[2])];if(!tk)return null;
+      return item({kitab:c.kitab,type:"শব্দ ও তারকিব",title:tk[0]+" — "+tk[1],source:src+" · শব্দ ও তারকিব",
+        body:"অর্থ: "+tk[1]+"\nতারকিব: "+tk[2],cardId:c.id,arabicTitle:true});
+    }
+    var sec=parts[2];
+    var secMap={ibarat:["ইবারত (নস)",c.ibarat+(c.tarjuma?"\nতরজমা: "+c.tarjuma:"")],
+      tarjuma:["তরজমা",c.tarjuma],mukhostho:["মুখস্থ প্রথমে",c.mukhostho],
+      mone:["মনে রাখুন",c.mone],summary:["সারকথা",c.summary]};
+    if(!secMap[sec]||!secMap[sec][1])return null;
+    return item({kitab:c.kitab,type:secMap[sec][0],title:c.topic+" — "+secMap[sec][0],
+      source:src+" · "+secMap[sec][0],body:secMap[sec][1],cardId:c.id});
+  }
+  if(kind==="def"){
+    var d=DEFS.find(function(x){return x.id===parts[1];});if(!d)return null;
+    return item({kitab:"other",type:"সংজ্ঞা",title:d.term+" ("+d.arabic+")",source:"সংজ্ঞা · "+d.term,
+      body:"লুগাতান: "+d.lugat+"\nশারআন: "+d.shariah,defId:d.id});
+  }
+  if(kind==="word"){
+    var w=WORDS[Number(parts[1])];if(!w)return null;
+    return item({kitab:"other",type:"কঠিন শব্দ",title:w.arabic,source:"কঠিন শব্দের অর্থ",
+      body:w.meaning,wordIdx:Number(parts[1]),arabicTitle:true});
+  }
+  if(kind==="mag"){
+    var mg=MAGHAZI[Number(parts[1])];if(!mg)return null;
+    return item({kitab:"bukhari2",type:"মাগাযী",title:mg.name+" ("+mg.year+")",
+      source:"বুখারী ২য় · মাগাযী · "+mg.freq,
+      body:"কারণ: "+mg.cause+"\nসংখ্যা: "+mg.nums+"\nফলাফল: "+mg.result+"\n"+mg.detail.join("\n"),
+      anaOpen:"mag"+parts[1]});
+  }
+  if(kind==="author"){
+    var a=AUTHORS[Number(parts[1])];if(!a)return null;
+    return item({kitab:kitabOf(a.id)?a.id:"other",type:"কিতাব পরিচিতি",title:a.kitab,
+      source:"লেখক ও কিতাব পরিচিতি · "+a.author,
+      body:"পূর্ণ নাম: "+a.full+"\nহাদীস সংখ্যা: "+a.count+"\nজীবনী: "+a.bio+"\nউস্তাদ-ছাত্র: "+a.ustad+"\nবৈশিষ্ট্য: "+a.feat+"\nপ্রসিদ্ধ শরাহ: "+a.sharh,
+      anaOpen:"auth"+parts[1]});
+  }
+  if(kind==="anaikht"){
+    var r=ANA_IKHT[Number(parts[1])];if(!r)return null;
+    return item({kitab:"other",type:"ইখতিলাফ",title:r[0],source:"বিশ্লেষণ · ইখতিলাফের ১৮ মাসআলা"+(r[1]?" · "+bn(r[1])+" বার":""),
+      body:"হানাফী মত: "+r[2]+"\nঅন্য মাযহাব: "+r[3]+"\nদলিল ও জবাব: "+r[4],anaOpen:"ik"+parts[1]});
+  }
+  if(kind==="ikhttable"){
+    var ir=IKHTILAF_TABLE[Number(parts[1])];if(!ir)return null;
+    return item({kitab:"other",type:"ইখতিলাফ",title:ir[0],source:"সাজেশন · তুলনামূলক ইখতিলাফ",
+      body:"হানাফি: "+ir[1]+"\nমালেকি: "+ir[2]+"\nশাফেয়ি: "+ir[3]+"\nহাম্বলি: "+ir[4],view:"suggestion"});
+  }
+  if(kind==="joint"){
+    var j=JOINT[Number(parts[1])];if(!j)return null;
+    return item({kitab:"other",type:"এক মাসআলা, অনেক কিতাব",title:j[0],
+      source:"সাজেশন · "+j[1],body:j[2],view:"suggestion",jointTitle:j[0]});
+  }
+  if(kind==="jointstat"){
+    var js=JOINT_STATS[Number(parts[1])];if(!js)return null;
+    return item({kitab:"other",type:"এক মাসআলা, অনেক কিতাব",title:js[0],
+      source:"বিশ্লেষণ · "+js[1],body:"একবার পড়লে অনেক পত্রে কাজে লাগবে — বিস্তারিত উত্তরের জন্য মূল জায়গায় যান।",
+      anaOpen:"joint"+parts[1]});
+  }
+  if(kind==="anastat"){
+    var s=ANA_STATS[Number(parts[1])];if(!s)return null;
+    return item({kitab:"other",type:"বিশ্লেষণ",title:s.kitab+" — ২০ বছরের হিসাব",
+      source:"বিশ্লেষণ · কিতাবভিত্তিক হিসাব",
+      body:s.note+"\nউপপ্রশ্ন "+bn(s.sub)+"টি, পুনরাবৃত্ত "+bn(s.rep)+"টি। বেশি আসা: "+s.top.map(function(x){return x[0];}).join(" · "),
+      view:"analysis"});
+  }
+  if(kind==="chapteryear"){
+    var cy=CHAPTER_YEARS[Number(parts[1])];if(!cy)return null;
+    return item({kitab:"other",type:"বিশ্লেষণ",title:cy[0]+" — "+cy[1],source:"বিশ্লেষণ · কোন অধ্যায় কত বছর",
+      body:cy[1]+" অধ্যায় এসেছে "+cy[2]+"।",view:"analysis"});
+  }
+  if(kind==="timeline"){
+    var tl=TIMELINE[Number(parts[1])];if(!tl)return null;
+    return item({kitab:"other",type:"কিতাব পরিচিতি",title:tl[0],source:"বিশ্লেষণ · ইমামদের সময়রেখা",
+      body:tl[1],view:"analysis"});
+  }
+  if(kind==="check"){
+    var tier=CHECK_TIERS[Number(parts[1])];if(!tier||!tier[1][Number(parts[2])])return null;
+    return item({kitab:"other",type:"কী আগে পড়বেন",title:tier[1][Number(parts[2])],
+      source:"বিশ্লেষণ · "+tier[0],body:tier[1][Number(parts[2])],view:"analysis"});
+  }
+  if(kind==="night"){
+    var nc=NIGHT_CHECK[Number(parts[1])];if(!nc)return null;
+    return item({kitab:"other",type:"পরীক্ষার আগের রাত",title:"আগের রাতের চেকলিস্ট",source:"সাজেশন · চেকলিস্ট",
+      body:nc,view:"suggestion"});
+  }
+  if(kind==="kitabintro"){
+    var k=kitabOf(parts[1]);if(!k)return null;
+    return item({kitab:k.id,type:"কিতাব পরিচিতি",title:k.name,source:k.name+" · পরীক্ষা "+k.examDate,
+      body:k.focus+"\n"+k.summary.intro.join("\n"),summaryKitab:k.id});
+  }
+  if(kind==="summary"){
+    var kk=kitabOf(parts[1]);if(!kk)return null;
+    var skind=parts[2],si=Number(parts[3]);
+    var labels={intro:"কিতাবের পরিচয়",chapters:"অধ্যায়ভিত্তিক সারকথা",ikhtilaf:"ইখতিলাফি মাসআলা",mone:"মনে রাখার পয়েন্ট"};
+    if(skind==="qsum"){
+      var qc=cardsOf(kk.id,2026)[si];if(!qc)return null;
+      return item({kitab:kk.id,type:"সামারি",title:qc.topic,source:kk.name+" · সামারি · প্রশ্নের সারকথা",
+        body:qc.summary,cardId:qc.id});
+    }
+    var arr2=kk.summary[skind];if(!arr2||!arr2[si])return null;
+    return item({kitab:kk.id,type:"সামারি",title:kk.name+" — "+(labels[skind]||"সামারি"),
+      source:kk.name+" · সামারি · "+(labels[skind]||""),body:arr2[si],summaryKitab:kk.id});
+  }
+  return null;
+}
+function favItems(){
+  return Object.keys(progress.favs||{}).map(favResolve).filter(Boolean)
+    .sort(function(a,b){return a.savedAt-b.savedAt;});
+}
+function favItemHTML(it){
+  var open=!!favOpen[it.key];
+  var h='<article class="favitem"><div class="favline"><div class="grow">';
+  h+='<span class="tag gold">'+esc(it.type)+'</span> <span class="favsrc">'+esc(it.source)+"</span>";
+  h+='<h3 style="margin-top:.45rem"'+(it.arabicTitle?' class="arabic" lang="ar"':"")+">"+esc(it.title)+"</h3></div>";
+  h+=favBtn(it.key,it.title)+"</div>";
+  h+='<div class="favbody">'+String(it.body||"").split("\n").filter(Boolean).map(function(line){
+    return "<p>"+richText(line)+"</p>";}).join("")+"</div>";
+  h+='<div class="row" style="margin-top:.85rem">';
+  if(it.cardId)h+='<button type="button" class="btn" data-act="favopen" data-favkey="'+esc(it.key)+'" aria-expanded="'+open+'">'+(open?"বিস্তারিত লুকান":"বিস্তারিত উত্তর দেখুন")+"</button>";
+  h+='<button type="button" class="btn primary" data-act="favgo" data-favkey="'+esc(it.key)+'">মূল জায়গায় যান</button>';
+  h+='<button type="button" class="pill" data-act="fav" data-favkey="'+esc(it.key)+'">★ বাদ দিন</button></div>';
+  if(open&&it.cardId){var c=cardById(it.cardId);if(c)h+='<div style="margin-top:1rem">'+cardHTML(c,null,"fav")+"</div>";}
+  return h+"</article>";
+}
+function favoritesHTML(){
+  var items=favItems();
+  var h='<div class="stack">'+backBtnHTML("home")+'<section class="hero" style="padding-top:.4rem"><span class="kicker">★ ফেভারিট</span>';
+  h+='<h1 style="font-size:clamp(1.8rem,3.5vw,2.5rem)">সেভ করা সব, এক জায়গায়</h1>';
+  h+='<p class="lead">যেকোনো প্রশ্ন, প্রশ্নের অংশ, সংজ্ঞা, শব্দ বা বিষয়ের পাশের ☆ তারায় চাপ দিলেই সেটা এখানে জমা হবে। পরীক্ষার আগের রাতে শুধু আগামীকালের কিতাবটা বেছে নিয়ে এক নজরে পড়ে ফেলুন। মোট সেভ: <b>'+bn(items.length)+'টি</b> — এই ব্রাউজারেই থাকে, পেজ বন্ধ করে খুললেও মুছবে না।</p></section>';
+  if(!items.length){
+    h+='<section class="card"><h3>এখনো কিছু সেভ করেননি</h3><p class="dim" style="margin-top:.5rem">পড়ার সময় যেটা গুরুত্বপূর্ণ বা কঠিন লাগবে, তার পাশের ☆ তারায় চাপ দিন — পুরো প্রশ্ন, উত্তরের একটা অংশ, সংজ্ঞা, কঠিন শব্দ, মাগাযী, যেকোনো বিষয়। সেভ করা জিনিস কিতাব ও ধরন অনুযায়ী ভাগ হয়ে এখানে তালিকা আকারে জমা হবে।</p>';
+    h+='<div class="row" style="margin-top:1rem"><button type="button" class="btn primary" data-act="nav" data-view="library">লাইব্রেরীতে যান</button><button type="button" class="btn" data-act="nav" data-view="suggestion">সাজেশন পড়ুন</button></div></section></div>';
+    return h;
+  }
+  var counts={};items.forEach(function(it){counts[it.kitab]=(counts[it.kitab]||0)+1;});
+  h+='<div class="chips" role="group" aria-label="কিতাব অনুযায়ী ফিল্টার">';
+  h+='<button type="button" class="pill'+(state.favFilter==="all"?" on":"")+'" data-act="favfilter" data-id="all" aria-pressed="'+(state.favFilter==="all")+'">সব কিতাব ('+bn(items.length)+")</button>";
+  KITABS.forEach(function(k){
+    if(!counts[k.id])return;
+    h+='<button type="button" class="pill'+(state.favFilter===k.id?" on":"")+'" data-act="favfilter" data-id="'+esc(k.id)+'" aria-pressed="'+(state.favFilter===k.id)+'">'+esc(k.short)+" · পরীক্ষা "+esc(k.examDate)+" ("+bn(counts[k.id])+")</button>";
+  });
+  if(counts.other)h+='<button type="button" class="pill'+(state.favFilter==="other"?" on":"")+'" data-act="favfilter" data-id="other" aria-pressed="'+(state.favFilter==="other")+'">সংজ্ঞা-শব্দ-অন্যান্য ('+bn(counts.other)+")</button>";
+  h+="</div>";
+  var types=[];items.forEach(function(it){if(types.indexOf(it.type)<0)types.push(it.type);});
+  if(types.length>1){
+    h+='<div class="chips tight" role="group" aria-label="ধরন অনুযায়ী ফিল্টার">';
+    h+='<button type="button" class="pill'+(state.favType==="all"?" on":"")+'" data-act="favtype" data-id="all" aria-pressed="'+(state.favType==="all")+'">সব ধরন</button>';
+    types.forEach(function(tp){
+      h+='<button type="button" class="pill'+(state.favType===tp?" on":"")+'" data-act="favtype" data-id="'+esc(tp)+'" aria-pressed="'+(state.favType===tp)+'">'+esc(tp)+"</button>";
+    });
+    h+="</div>";
+  }
+  var shown=items.filter(function(it){
+    return (state.favFilter==="all"||it.kitab===state.favFilter)&&(state.favType==="all"||it.type===state.favType);});
+  if(!shown.length)h+='<p class="card" style="font-size:1.08rem">এই ফিল্টারে কিছু নেই — অন্য কিতাব বা “সব কিতাব” বেছে নিন।</p>';
+  var groups=[];
+  if(state.favFilter==="all"){
+    KITABS.forEach(function(k){var g=shown.filter(function(it){return it.kitab===k.id;});
+      if(g.length)groups.push([k.name+" · পরীক্ষা "+k.examDate,g]);});
+    var og=shown.filter(function(it){return it.kitab==="other";});
+    if(og.length)groups.push(["সংজ্ঞা, শব্দ ও অন্যান্য",og]);
+  }else{
+    groups.push([state.favFilter==="other"?"সংজ্ঞা, শব্দ ও অন্যান্য":kitabName(state.favFilter),shown]);
+  }
+  groups.forEach(function(g){
+    h+='<section class="favgroup"><h2>'+esc(g[0])+' <span class="tag gold">'+bn(g[1].length)+'টি</span></h2>';
+    h+='<div class="stack-sm" style="margin-top:.9rem">'+g[1].map(favItemHTML).join("")+"</div></section>";
+  });
+  return h+backBtnHTML("home")+"</div>";
+}
+
 
 /* উত্তর সাজানো: লিড-ইন মোটা, মূল নাম হাইলাইট */
 function richText(s){
@@ -2266,13 +2508,14 @@ function richText(s){
   });
   return h;
 }
-function subQuestions(q){
+function subQuestions(q,c){
   var parts=q.split(/(?=\([ا-يকখগ]\)\s)/).filter(function(x){return x.trim();});
-  if(parts.length<2)return '<p class="subq"><span class="lab">প্রশ্ন</span>'+esc(q)+"</p>";
-  return parts.map(function(p){
+  if(parts.length<2)return '<p class="subq"><span class="grow"><span class="lab">প্রশ্ন</span>'+esc(q)+"</span>"+(c?favBtn("qpart:"+c.id+":0",c.topic+" — প্রশ্ন",true):"")+"</p>";
+  return parts.map(function(p,i){
     var m=p.match(/^\(([ا-يকখগ])\)\s*([\s\S]*)$/);
-    if(!m)return '<p class="subq">'+esc(p)+"</p>";
-    return '<p class="subq"><span class="lab">('+esc(m[1])+')</span>'+esc(m[2])+"</p>";
+    var star=c?favBtn("qpart:"+c.id+":"+i,c.topic+" — "+partLabel(p,i),true):"";
+    if(!m)return '<p class="subq"><span class="grow">'+esc(p)+"</span>"+star+"</p>";
+    return '<p class="subq"><span class="grow"><span class="lab">('+esc(m[1])+')</span>'+esc(m[2])+"</span>"+star+"</p>";
   }).join("");
 }
 function moneBullets(m){
@@ -2294,32 +2537,35 @@ function cardHTML(c,num,ctx){
   h+='<span class="sp"></span>';
   if(st==="known")h+='<span class="tag known">পেরেছেন ✓</span>';
   if(st==="weak")h+='<span class="tag weak">দুর্বল</span>';
+  h+=favBtn("card:"+c.id,c.topic+" — পুরো প্রশ্ন");
   h+='</div><h3 class="qtitle">'+esc(c.topic)+'</h3>';
-  h+=subQuestions(c.question);
+  h+=subQuestions(c.question,c);
   if(c.year===2026&&!isAna)h+='<p class="marksline">নম্বর বণ্টন (বোর্ডের সাধারণ ধাঁচ): (ا) '+bn(13)+' + (ب) '+bn(10)+' + ইবারত-তরজমা '+bn(4)+' + সংজ্ঞা '+bn(4)+' = মোট '+bn(31)+' নম্বর</p>';
   if(c.ibarat){
-    h+='<div class="nass"><p class="nlab">নস (ইবারত)</p>';
+    h+='<div class="nass"><div class="favline"><p class="nlab grow">নস (ইবারত)</p>'+favBtn("sec:"+c.id+":ibarat",c.topic+" — ইবারত",true)+"</div>";
     h+='<p class="arabic">'+esc(G.harakat?c.ibarat:stripHarakat(c.ibarat))+'</p>';
-    if(G.tarjuma&&c.tarjuma)h+='<p class="tarjuma"><b>তরজমা:</b> '+esc(c.tarjuma)+'</p>';
+    if(G.tarjuma&&c.tarjuma)h+='<div class="tarjuma favline"><p class="grow"><b>তরজমা:</b> '+esc(c.tarjuma)+"</p>"+favBtn("sec:"+c.id+":tarjuma",c.topic+" — তরজমা",true)+"</div>";
     h+='</div>';
   }
   var tk=TARKIB[c.id];
   if(tk&&c.year===2026){
-    h+='<div class="tarkib"><h4>শব্দ ও তারকিব</h4><ul>'+tk.map(function(w){
-      return '<li><span class="arabic">'+esc(G.harakat?w[0]:stripHarakat(w[0]))+'</span><b>অর্থ:</b> '+esc(w[1])+'<br><span class="tk"><b>তারকিব:</b> '+esc(w[2])+'</span></li>';
+    h+='<div class="tarkib"><h4>শব্দ ও তারকিব</h4><ul>'+tk.map(function(w,wi){
+      return '<li class="favline"><span class="grow"><span class="arabic">'+esc(G.harakat?w[0]:stripHarakat(w[0]))+'</span><b>অর্থ:</b> '+esc(w[1])+'<br><span class="tk"><b>তারকিব:</b> '+esc(w[2])+"</span></span>"+favBtn("tarkib:"+c.id+":"+wi,w[0]+" — "+w[1],true)+"</li>";
     }).join("")+"</ul></div>";
   }
-  if(c.mukhostho&&G.mukhostho)h+='<div class="mukhostho"><span class="lbl">মুখস্থ প্রথমে</span><span class="arabic">'+esc(G.harakat?c.mukhostho:stripHarakat(c.mukhostho))+'</span></div>';
+  if(c.mukhostho&&G.mukhostho)h+='<div class="mukhostho"><span class="lbl">মুখস্থ প্রথমে</span><span class="arabic" style="flex:1">'+esc(G.harakat?c.mukhostho:stripHarakat(c.mukhostho))+"</span>"+favBtn("sec:"+c.id+":mukhostho",c.topic+" — মুখস্থ বাক্য",true)+"</div>";
   h+='<div class="anshead"><span class="anspill">উত্তর · '+(u.level==="full"&&c.full&&c.full.length?"পরিপূর্ণ":"সংক্ষিপ্ত")+'</span>';
   if(c.full&&c.full.length)h+='<div class="seg" role="group" aria-label="উত্তরের স্তর"><button type="button" data-act="level" data-level="short" data-uid="'+esc(uid)+'" aria-pressed="'+(u.level==="short")+'" class="'+(u.level==="short"?"on":"")+'">১ · সংক্ষিপ্ত</button><button type="button" data-act="level" data-level="full" data-uid="'+esc(uid)+'" aria-pressed="'+(u.level==="full")+'" class="'+(u.level==="full"?"on":"")+'">২ · পরিপূর্ণ</button></div>';
   h+='<button type="button" class="tgl'+(u.answer?" on":"")+'" data-act="answer" data-uid="'+esc(uid)+'" aria-expanded="'+u.answer+'">'+(u.answer?"উত্তর লুকান":"উত্তর দেখান")+'</button></div>';
   if(u.answer){
-    h+='<ol class="ans">'+bullets.map(function(a){return "<li>"+richText(a)+"</li>";}).join("")+"</ol>";
-    h+='<div class="mone"><h4>মনে রাখুন</h4>'+moneBullets(c.mone)+"</div>";
-    if(c.summary)h+='<p style="margin-top:.8rem;font-size:1.03rem"><b>সারকথা:</b> '+esc(c.summary)+"</p>";
+    var lvl=(u.level==="full"&&c.full&&c.full.length)?"full":"short";
+    h+='<ol class="ans">'+bullets.map(function(a,ai){return '<li><span class="ans-text">'+richText(a)+"</span>"+favBtn("part:"+c.id+":"+lvl+":"+ai,c.topic+" — "+partLabel(a,ai),true)+"</li>";}).join("")+"</ol>";
+    h+='<div class="mone"><div class="favline"><h4 class="grow">মনে রাখুন</h4>'+favBtn("sec:"+c.id+":mone",c.topic+" — মনে রাখুন",true)+"</div>"+moneBullets(c.mone)+"</div>";
+    if(c.summary)h+='<div class="favline" style="margin-top:.8rem;font-size:1.03rem"><p class="grow"><b>সারকথা:</b> '+esc(c.summary)+"</p>"+favBtn("sec:"+c.id+":summary",c.topic+" — সারকথা",true)+"</div>";
   }
   h+='<div class="qfoot"><button type="button" class="mark-known'+(st==="known"?" on":"")+'" data-act="mark" data-mark="known" data-id="'+esc(c.id)+'" aria-pressed="'+(st==="known")+'">পেরেছি ✓</button>';
-  h+='<button type="button" class="mark-weak'+(st==="weak"?" on":"")+'" data-act="mark" data-mark="weak" data-id="'+esc(c.id)+'" aria-pressed="'+(st==="weak")+'">আবার আসুক (দুর্বল)</button></div>';
+  h+='<button type="button" class="mark-weak'+(st==="weak"?" on":"")+'" data-act="mark" data-mark="weak" data-id="'+esc(c.id)+'" aria-pressed="'+(st==="weak")+'">আবার আসুক (দুর্বল)</button>';
+  h+='<span class="row" style="gap:.35rem">'+favBtn("card:"+c.id,c.topic+" — পুরো প্রশ্ন",true)+'<span class="small dim">ফেভারিট</span></span></div>';
   return h+"</article>";
 }
 function revHTML(c,ctx){
@@ -2403,11 +2649,11 @@ function todayLessonHTML(){
     h+='<div class="stack" style="margin-top:1.2rem">';
     dayPair.forEach(function(k){
       h+='<div class="card"><div class="row"><h3>'+esc(k.name)+'</h3><button type="button" class="btn primary" data-act="summary" data-id="'+esc(k.id)+'">পুরো সামারি পড়ুন</button></div>';
-      h+='<ul class="plain">'+k.summary.mone.map(function(m){return "<li>• "+esc(m)+"</li>";}).join("")+"</ul>";
+      h+='<ul class="plain">'+k.summary.mone.map(function(m,mi){return '<li class="favline"><span class="grow">• '+esc(m)+"</span>"+favBtn("summary:"+k.id+":mone:"+mi,k.name+" — মনে রাখার পয়েন্ট",true)+"</li>";}).join("")+"</ul>";
       h+='<div class="acc-list two" style="margin-top:.9rem">'+cardsOf(k.id,2026).map(function(c){return revHTML(c,"rev11");}).join("")+"</div></div>";
     });
-    h+='<div class="card"><h3>আজকের সংজ্ঞা</h3><ul class="plain">'+dayDefs.map(function(d){return "<li><b>"+esc(d.term)+"</b> — "+esc(d.shariah)+"</li>";}).join("")+"</ul>";
-    h+='<h3 style="margin-top:1.1rem">আজকের কঠিন শব্দ</h3><ul class="plain">'+dayWords.map(function(w){return '<li><span class="arabic" style="font-size:1.3rem">'+esc(w.arabic)+"</span> — "+esc(w.meaning)+"</li>";}).join("")+"</ul></div></div>";
+    h+='<div class="card"><h3>আজকের সংজ্ঞা</h3><ul class="plain">'+dayDefs.map(function(d){return '<li class="favline"><span class="grow"><b>'+esc(d.term)+"</b> — "+esc(d.shariah)+"</span>"+favBtn("def:"+d.id,"সংজ্ঞা: "+d.term,true)+"</li>";}).join("")+"</ul>";
+    h+='<h3 style="margin-top:1.1rem">আজকের কঠিন শব্দ</h3><ul class="plain">'+dayWords.map(function(w){return '<li class="favline"><span class="grow"><span class="arabic" style="font-size:1.3rem">'+esc(w.arabic)+"</span> — "+esc(w.meaning)+"</span>"+favBtn("word:"+WORDS.indexOf(w),"শব্দ: "+w.arabic+" — "+w.meaning,true)+"</li>";}).join("")+"</ul></div></div>";
   }
   if(day>=16&&day<=20){
     h+='<div class="stack" style="margin-top:1.2rem">';
@@ -2423,10 +2669,10 @@ function todayLessonHTML(){
     h+='<div class="stack" style="margin-top:1.2rem"><p class="notice" style="margin-top:0">আজ নতুন কিছু নয়। নিচের কিতাবগুলোর “মনে রাখুন” লাইন আর সামারি চোখ বুলান।'+(day===23?" আজ হালকা পড়া, তাড়াতাড়ি ঘুম।":"")+"</p>";
     finalKitabs.forEach(function(k){
       h+='<div class="card"><div class="row"><h3>'+esc(k.name)+'</h3><button type="button" class="btn primary" data-act="summary" data-id="'+esc(k.id)+'">সামারি</button></div>';
-      h+='<ul class="plain">'+cardsOf(k.id,2026).map(function(c){return "<li><b>"+esc(c.topic)+":</b> "+esc(c.mone)+"</li>";}).join("")+"</ul></div>";
+      h+='<ul class="plain">'+cardsOf(k.id,2026).map(function(c){return '<li class="favline"><span class="grow"><b>'+esc(c.topic)+":</b> "+esc(c.mone)+"</span>"+favBtn("sec:"+c.id+":mone",c.topic+" — মনে রাখুন",true)+"</li>";}).join("")+"</ul></div>";
     });
     if(wc.length)h+='<div><h3>দুর্বল কার্ড</h3><div class="acc-list two" style="margin-top:.8rem">'+wc.map(function(c){return revHTML(c,"rev21");}).join("")+"</div></div>";
-    if(wd.length)h+='<div class="card"><h3>দুর্বল সংজ্ঞা</h3><ul class="plain">'+wd.map(function(d){return "<li><b>"+esc(d.term)+"</b> — "+esc(d.shariah)+"</li>";}).join("")+"</ul></div>";
+    if(wd.length)h+='<div class="card"><h3>দুর্বল সংজ্ঞা</h3><ul class="plain">'+wd.map(function(d){return '<li class="favline"><span class="grow"><b>'+esc(d.term)+"</b> — "+esc(d.shariah)+"</span>"+favBtn("def:"+d.id,"সংজ্ঞা: "+d.term,true)+"</li>";}).join("")+"</ul></div>";
     h+="</div>";
   }
   var dk=dateKey(2027,1,day);
@@ -2441,7 +2687,7 @@ function homeHTML(){
   h+='<div class="hero-brand">'+logoSVG("hero-logo")+'<div><span class="kicker">তাকমিল পরীক্ষা ২০২৭ · ২৪ জানুয়ারি থেকে</span>';
   h+='<h1>দশ কিতাবের প্রস্তুতি,<br>সহজ বাংলায় ধাপে ধাপে</h1></div></div>';
   h+='<p class="lead">প্রতিটি প্রশ্নে হরকতসহ ইবারত, তরজমা, শব্দ ও তারকিব, তারপর সংক্ষিপ্ত ও পরিপূর্ণ উত্তর — বোর্ডের ধাঁচে সাজানো। কার্ড পেরেছেন '+bn(knownCount())+"/"+bn(CARDS.length)+'টি, দুর্বল '+bn(weakCards().length)+'টি।</p>';
-  h+='<div class="row" style="margin-top:1.1rem"><button type="button" class="btn primary" data-act="gotoday">আজকের পাঠ পড়ুন</button><button type="button" class="btn" data-act="nav" data-view="library">লাইব্রেরী</button><button type="button" class="btn green" data-act="nav" data-view="suggestion">সাজেশন ও উত্তর</button><button type="button" class="btn" data-act="nav" data-view="analysis">বিশ্লেষণ</button></div>';
+  h+='<div class="row" style="margin-top:1.1rem"><button type="button" class="btn primary" data-act="gotoday">আজকের পাঠ পড়ুন</button><button type="button" class="btn" data-act="nav" data-view="library">লাইব্রেরী</button><button type="button" class="btn green" data-act="nav" data-view="suggestion">সাজেশন ও উত্তর</button><button type="button" class="btn" data-act="nav" data-view="analysis">বিশ্লেষণ</button><button type="button" class="btn" data-act="nav" data-view="favorites">★ ফেভারিট'+(favCount()?" ("+bn(favCount())+")":"")+"</button></div>";
   h+='<p class="notice"><b>অফিসিয়াল রুটিন ২০২৭:</b> ২৪ জানুয়ারি তিরমিযী ১ম থেকে ২ ফেব্রুয়ারি মুয়াত্তা পর্যন্ত (২৯ জানুয়ারি শুক্রবার মুসলিম ২য়, সকাল ৮টা–সাড়ে ১১টা)। পড়ার ছকও এই ক্রমেই সাজানো।</p></section>';
   h+='<div class="home-grid"><section><h2>কিতাবসমূহ</h2><p class="dim" style="margin:.35rem 0 .9rem">পরীক্ষার ক্রম অনুযায়ী — কিতাবে চাপ দিলে সালভিত্তিক প্রশ্ন, সামারি ও আপনার অগ্রগতি খুলবে।</p>'+kitabRowsHTML()+'</section>';
   h+='<div class="stack"><section class="card"><h3>জানুয়ারির পরিকল্পনা</h3><p class="small dim" style="margin-top:.3rem">১–১৫ জানুয়ারি মূল পড়া, ১৬–২০ দ্বিতীয় চক্কর, ২১–২৩ ফাইনাল রিভিশন। দিনে চাপ দিলে সেই দিনের পাঠ নিচে খুলবে।</p>'+planHTML()+'</section>';
@@ -2474,7 +2720,7 @@ function libraryBodyHTML(){
 function kitabHTML(){
   var k=kitabOf(state.kitab)||KITABS[0],st=kitabStats(k.id);
   var h='<div class="stack">'+backBtnHTML("library")+'<p class="crumb"><button type="button" data-act="nav" data-view="home">হোম</button> › <button type="button" data-act="nav" data-view="library">লাইব্রেরী</button> › <span>'+esc(k.name)+'</span></p>';
-  h+='<section class="banner"><div><h2>'+esc(k.name)+'</h2><p>'+esc(k.focus)+'</p><p style="margin-top:.5rem"><b>পরীক্ষা:</b> '+esc(k.examDate)+' · '+esc(k.examTime)+'</p></div><div class="bar-ar" lang="ar">'+esc(ARABIC_NAME[k.id]||"")+'</div></section>';
+  h+='<section class="banner"><div><h2>'+esc(k.name)+'</h2><p>'+esc(k.focus)+'</p><p style="margin-top:.5rem"><b>পরীক্ষা:</b> '+esc(k.examDate)+' · '+esc(k.examTime)+'</p></div><div class="row"><div class="bar-ar" lang="ar">'+esc(ARABIC_NAME[k.id]||"")+"</div>"+favBtn("kitabintro:"+k.id,k.name+" — কিতাব পরিচিতি")+"</div></section>";
   h+='<section><h2>সাল-ভিত্তিক প্রশ্ন</h2><div class="klist" style="margin-top:.9rem">';
   [2026,2017].forEach(function(y){
     var list=cardsOf(k.id,y),done=list.filter(function(c){return progress.cards[c.id]==="known";}).length;
@@ -2486,7 +2732,7 @@ function kitabHTML(){
     h+='<section><h2>সাজেশন-বিশেষ উত্তর</h2><p class="dim" style="margin:.35rem 0 .9rem">দিরাসাহর সাজেশনের এই কিতাবের বাড়তি বিষয় — চাপ দিলে উত্তর খুলবে।</p><div class="acc-list two">'+
       extras.map(function(c){return sugAccHTML(c,"kitabextra");}).join("")+"</div></section>";
   }
-  h+='<div class="home-grid"><section class="card"><h3>কিতাবের সামারি</h3><ul class="plain">'+k.summary.mone.map(function(m){return "<li>• "+esc(m)+"</li>";}).join("")+
+  h+='<div class="home-grid"><section class="card"><h3>কিতাবের সামারি</h3><ul class="plain">'+k.summary.mone.map(function(m,mi){return '<li class="favline"><span class="grow">• '+esc(m)+"</span>"+favBtn("summary:"+k.id+":mone:"+mi,k.name+" — মনে রাখার পয়েন্ট",true)+"</li>";}).join("")+
      '</ul><div class="row" style="margin-top:1rem"><button type="button" class="btn primary" data-act="summary" data-id="'+esc(k.id)+'">পুরো সামারি পড়ুন</button></div></section>';
   h+='<section class="card"><h3>আপনার অগ্রগতি</h3><p style="margin-top:.6rem;font-size:1.08rem">পেরেছেন <b>'+bn(st.known)+"/"+bn(st.total)+'</b>টি কার্ড · দুর্বল <b>'+bn(st.weak)+'</b>টি</p>';
   var wk=CARDS.filter(function(c){return c.kitab===k.id&&progress.cards[c.id]==="weak";});
@@ -2545,28 +2791,28 @@ function suggestionHTML(){
     h+='<div class="row" style="margin-top:1.1rem"><button type="button" class="btn primary" data-act="openquestions" data-id="'+esc(k.id)+'" data-year="2026">এই কিতাবের প্রশ্ন পেজ</button><button type="button" class="btn" data-act="summary" data-id="'+esc(k.id)+'">কিতাবের সামারি</button></div></section>';
   });
   h+='<section class="card"><h3 style="font-size:1.45rem">এক মাসআলা, অনেক কিতাব</h3><p class="dim" style="margin-top:.4rem">এই মাসআলাগুলো একবার ভালো করে পড়লে একাধিক পত্রে কাজে লাগবে — বিষয়ে চাপ দিলেই উত্তর খুলবে।</p><div class="acc-list two" style="margin-top:1rem">';
-  h+=JOINT.map(function(j){
+  h+=JOINT.map(function(j,ji){
     var c=cardById(JOINT_CARD[j[0]]);
-    if(!c)return '<div class="acc"><div style="padding:.85rem 1.05rem"><b>'+esc(j[0])+'</b><br><span class="small" style="font-weight:700;color:var(--accent)">'+esc(j[1])+'</span><br>'+esc(j[2])+'</div></div>';
+    if(!c)return '<div class="acc"><div class="favline" style="padding:.85rem 1.05rem"><span class="grow"><b>'+esc(j[0])+'</b><br><span class="small" style="font-weight:700;color:var(--accent)">'+esc(j[1])+'</span><br>'+esc(j[2])+"</span>"+favBtn("joint:"+ji,j[0],true)+"</div></div>";
     var key="joint:"+c.id,open=state.sugOpen===key;
     var s='<div class="acc" id="acc-'+esc(key)+'"><button type="button" class="acc-head" data-act="sugopen" data-key="'+esc(key)+'" aria-expanded="'+open+'"><span>'+esc(j[0])+
       '<span class="small" style="display:block;font-weight:700;color:var(--accent)">'+esc(j[1])+'</span>'+
       '<span class="small dim" style="display:block;font-weight:400">'+esc(j[2])+'</span></span><span class="chev">'+(open?"▾":"›")+'</span></button>';
-    if(open)s+='<div class="acc-body">'+sugBackHTML(key)+cardHTML(c,null,"joint")+"</div>";
+    if(open)s+='<div class="acc-body">'+sugBackHTML(key)+'<div class="row" style="margin-bottom:.6rem">'+favBtn("joint:"+ji,j[0],true)+'<span class="small dim">এই মাসআলাটা ফেভারিটে সেভ করুন</span></div>'+cardHTML(c,null,"joint")+"</div>";
     return s+"</div>";
   }).join("");
   h+='</div></section>';
   h+='<section class="card"><h3 style="font-size:1.45rem">তুলনামূলক ইখতিলাফ — ইমামদের মত পাশাপাশি</h3><p class="dim" style="margin-top:.4rem">মাসআলায় চাপ দিলে দলিলসহ উত্তর খুলবে।</p><div class="ikht">';
-  h+=IKHTILAF_TABLE.map(function(r){
+  h+=IKHTILAF_TABLE.map(function(r,ri){
     var c=cardById(IKHT_CARD[r[0]]),key=c?("ikht:"+c.id):"",open=c&&state.sugOpen===key;
     var s='<div class="irow"'+(c?' id="acc-'+esc(key)+'"':"")+'><span>'+(c?'<button type="button" data-act="sugopen" data-key="'+esc(key)+'" aria-expanded="'+open+'" style="font-weight:700;color:var(--navy2);text-align:start;padding:0;min-height:2rem">'+esc(r[0])+" "+(open?"▾":"›")+"</button>":"<b>"+esc(r[0])+"</b>")+
-      '</span><span><b>হানাফি:</b> '+esc(r[1])+'</span><span><b>মালেকি:</b> '+esc(r[2])+'</span><span><b>শাফেয়ি:</b> '+esc(r[3])+'</span><span><b>হাম্বলি:</b> '+esc(r[4])+'</span></div>';
+      '</span><span><b>হানাফি:</b> '+esc(r[1])+'</span><span><b>মালেকি:</b> '+esc(r[2])+'</span><span><b>শাফেয়ি:</b> '+esc(r[3])+'</span><span class="favline"><span class="grow"><b>হাম্বলি:</b> '+esc(r[4])+"</span>"+favBtn("ikhttable:"+ri,"ইখতিলাফ: "+r[0],true)+"</span></div>";
     if(open)s+='<div>'+sugBackHTML(key)+cardHTML(c,null,"ikht")+"</div>";
     return s;
   }).join("");
   h+='</div></section>';
   h+='<section class="card"><h3 style="font-size:1.45rem">পরীক্ষার আগের রাতের চেকলিস্ট</h3><ul class="checklist">';
-  h+=NIGHT_CHECK.map(function(c){return '<li>☐ '+esc(c)+'</li>';}).join("");
+  h+=NIGHT_CHECK.map(function(c,ci){return '<li class="favline"><span class="grow">☐ '+esc(c)+"</span>"+favBtn("night:"+ci,"আগের রাতের চেকলিস্ট",true)+"</li>";}).join("");
   h+='</ul></section>'+backBtnHTML("home")+'</div>';
   return h;
 }
@@ -2578,15 +2824,15 @@ function summaryHTML(){
   }).join("")+"</div>";
   var k=kitabOf(state.summaryKitab);
   if(k){
-    h+='<section class="banner"><div><h2>'+esc(k.name)+'</h2><p>পরীক্ষা: '+esc(k.examDate)+" · "+esc(k.examTime)+' (অফিসিয়াল রুটিন ২০২৭)</p></div><div class="bar-ar" lang="ar">'+esc(ARABIC_NAME[k.id]||"")+'</div></section>';
-    h+='<section class="card stack"><div><h3>কিতাবের পরিচয় ও বৈশিষ্ট্য</h3>'+k.summary.intro.map(function(s){return '<p style="font-size:1.07rem;margin-top:.55rem">'+esc(s)+"</p>";}).join("")+"</div>";
-    h+='<div><h3>অধ্যায়ভিত্তিক সারকথা</h3><ol class="chapters">'+k.summary.chapters.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+"</ol></div>";
-    h+='<div><h3>উল্লেখযোগ্য ইখতিলাফি মাসআলার ছক</h3><ul class="plain">'+k.summary.ikhtilaf.map(function(s){return '<li class="boxline">'+esc(s)+"</li>";}).join("")+"</ul></div>";
-    h+='<div class="mone" style="margin-top:0"><h4>মনে রাখার পয়েন্ট</h4><ul>'+k.summary.mone.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+"</ul></div>";
-    h+='<div><h3>এই কিতাবের প্রশ্নগুলোর সারকথা</h3><ul class="plain">'+cardsOf(k.id,2026).map(function(c){
+    h+='<section class="banner"><div><h2>'+esc(k.name)+'</h2><p>পরীক্ষা: '+esc(k.examDate)+" · "+esc(k.examTime)+' (অফিসিয়াল রুটিন ২০২৭)</p></div><div class="row"><div class="bar-ar" lang="ar">'+esc(ARABIC_NAME[k.id]||"")+"</div>"+favBtn("kitabintro:"+k.id,k.name+" — কিতাব পরিচিতি")+"</div></section>";
+    h+='<section class="card stack"><div><h3>কিতাবের পরিচয় ও বৈশিষ্ট্য</h3>'+k.summary.intro.map(function(s,si){return '<div class="favline" style="margin-top:.55rem"><p class="grow" style="font-size:1.07rem">'+esc(s)+"</p>"+favBtn("summary:"+k.id+":intro:"+si,k.name+" — পরিচয়",true)+"</div>";}).join("")+"</div>";
+    h+='<div><h3>অধ্যায়ভিত্তিক সারকথা</h3><ol class="chapters">'+k.summary.chapters.map(function(s,si){return '<li class="favline"><span class="grow">'+esc(s)+"</span>"+favBtn("summary:"+k.id+":chapters:"+si,k.name+" — অধ্যায় সারকথা",true)+"</li>";}).join("")+"</ol></div>";
+    h+='<div><h3>উল্লেখযোগ্য ইখতিলাফি মাসআলার ছক</h3><ul class="plain">'+k.summary.ikhtilaf.map(function(s,si){return '<li class="boxline favline"><span class="grow">'+esc(s)+"</span>"+favBtn("summary:"+k.id+":ikhtilaf:"+si,k.name+" — ইখতিলাফ",true)+"</li>";}).join("")+"</ul></div>";
+    h+='<div class="mone" style="margin-top:0"><h4>মনে রাখার পয়েন্ট</h4><ul>'+k.summary.mone.map(function(s,si){return '<li class="favline"><span class="grow">'+esc(s)+"</span>"+favBtn("summary:"+k.id+":mone:"+si,k.name+" — মনে রাখার পয়েন্ট",true)+"</li>";}).join("")+"</ul></div>";
+    h+='<div><h3>এই কিতাবের প্রশ্নগুলোর সারকথা</h3><ul class="plain">'+cardsOf(k.id,2026).map(function(c,ci){
       var st=progress.cards[c.id];
-      return '<li class="boxline"><b>'+esc(c.topic)+":</b> "+esc(c.summary)+
-        (st==="weak"?' <b style="color:var(--weak)">দুর্বল</b>':st==="known"?' <b style="color:var(--accent)">পেরেছেন ✓</b>':"")+"</li>";
+      return '<li class="boxline favline"><span class="grow"><b>'+esc(c.topic)+":</b> "+esc(c.summary)+
+        (st==="weak"?' <b style="color:var(--weak)">দুর্বল</b>':st==="known"?' <b style="color:var(--accent)">পেরেছেন ✓</b>':"")+"</span>"+favBtn("summary:"+k.id+":qsum:"+ci,c.topic+" — সারকথা",true)+"</li>";
     }).join("")+"</ul></div>";
     h+='<div class="row"><button type="button" class="backbtn" data-act="back" data-fallback="home">← ফিরে যান</button><button type="button" class="btn primary" data-act="openquestions" data-id="'+esc(k.id)+'" data-year="2026">প্রশ্ন পড়ুন</button><button type="button" class="btn" data-act="openkitab" data-id="'+esc(k.id)+'">কিতাবের পেজ</button></div></section>';
   }
@@ -2603,7 +2849,7 @@ function defsBodyHTML(){
     var visible=!state.hideDefs||state.revealed[d.id],st=progress.defs[d.id];
     var s='<article class="card def'+(state.highlightDef===d.id?" hl":"")+'" id="def-'+esc(d.id)+'" style="scroll-margin-top:5.5rem">';
     s+='<p class="arabic" style="font-size:1.8rem;line-height:1.7">مَا مَعْنَى '+esc(d.arabic)+' لُغَةً وَشَرْعًا؟</p>';
-    s+='<h3 style="font-size:1.45rem;margin-top:.25rem">'+esc(d.term)+(DEF_FREQ[d.id]?' <span class="tag gold">'+bn(DEF_FREQ[d.id])+" বার এসেছে</span>":"")+"</h3>";
+    s+='<div class="favline"><h3 class="grow" style="font-size:1.45rem;margin-top:.25rem">'+esc(d.term)+(DEF_FREQ[d.id]?' <span class="tag gold">'+bn(DEF_FREQ[d.id])+" বার এসেছে</span>":"")+"</h3>"+favBtn("def:"+d.id,"সংজ্ঞা: "+d.term)+"</div>";
     if(visible)s+='<div style="margin-top:.7rem;font-size:1.07rem"><p><b>লুগাতান (শাব্দিক):</b> '+esc(d.lugat)+'</p><p style="margin-top:.5rem"><b>শারআন (পারিভাষিক):</b> '+esc(d.shariah)+"</p></div>";
     else s+='<div class="row" style="margin-top:.8rem"><button type="button" class="btn primary" data-act="defreveal" data-id="'+esc(d.id)+'">উত্তর দেখুন</button></div>';
     s+='<div class="qfoot"><button type="button" class="mark-known'+(st==="known"?" on":"")+'" data-act="defmark" data-mark="known" data-id="'+esc(d.id)+'" aria-pressed="'+(st==="known")+'">পেরেছি ✓</button>';
@@ -2625,7 +2871,8 @@ function wordsBodyHTML(){
   var q=state.wordSearch.trim();
   var list=WORDS.filter(function(w){return !q||w.meaning.indexOf(q)>=0||w.arabic.indexOf(q)>=0;});
   var h='<p class="dim">'+bn(list.length)+'টি শব্দ</p><ul class="words">'+list.map(function(w){
-    return '<li><span class="arabic">'+esc(w.arabic)+"</span><span>"+esc(w.meaning)+"</span></li>";
+    var wi=WORDS.indexOf(w);
+    return '<li><span class="grow"><span class="arabic">'+esc(w.arabic)+"</span><span>"+esc(w.meaning)+"</span></span>"+favBtn("word:"+wi,"শব্দ: "+w.arabic+" — "+w.meaning,true)+"</li>";
   }).join("")+"</ul>";
   if(!list.length)h+='<p class="dim" style="font-size:1.1rem">কিছু পাওয়া যায়নি — অন্য শব্দে খুঁজুন।</p>';
   return h;
@@ -2642,12 +2889,17 @@ function weakHTML(){
     '<p class="lead">যেগুলোতে “আবার আসুক” দিয়েছেন, সেগুলো এখানে জমা থাকে। রিভিশনের সময় এগুলোই আগে পড়ুন।</p></section>';
   if(wc.length)h+=toolbarHTML(wc,"weak")+'<div class="qgrid">'+wc.map(function(c){return cardHTML(c,null,"weak");}).join("")+"</div>";
   else h+='<p class="card" style="font-size:1.1rem">এখনো কোনো দুর্বল কার্ড নেই। কার্ড পড়ার সময় না পারলে “আবার আসুক (দুর্বল)” চাপ দিন — সেটি এখানে চলে আসবে।</p>';
-  if(wd.length)h+='<div class="card"><h3>দুর্বল সংজ্ঞা</h3><ul class="plain">'+wd.map(function(d){return "<li><b>"+esc(d.term)+"</b> — "+esc(d.shariah)+"</li>";}).join("")+"</ul></div>";
+  if(wd.length)h+='<div class="card"><h3>দুর্বল সংজ্ঞা</h3><ul class="plain">'+wd.map(function(d){return '<li class="favline"><span class="grow"><b>'+esc(d.term)+"</b> — "+esc(d.shariah)+"</span>"+favBtn("def:"+d.id,"সংজ্ঞা: "+d.term,true)+"</li>";}).join("")+"</ul></div>";
   return h+"</div>";
 }
 
-var NAV=[["home","হোম"],["library","লাইব্রেরী"],["suggestion","সাজেশন"],["analysis","বিশ্লেষণ"],["summary","সামারি"],["defs","সংজ্ঞা"],["words","শব্দ"],["weak","দুর্বল"]];
-var BOTTOM=[["home","হোম","⌂"],["library","লাইব্রেরী","▦"],["suggestion","সাজেশন","★"],["analysis","বিশ্লেষণ","◧"],["summary","সামারি","☰"],["weak","দুর্বল","↺"]];
+var NAV=[["home","হোম"],["library","লাইব্রেরী"],["suggestion","সাজেশন"],["analysis","বিশ্লেষণ"],["summary","সামারি"],["defs","সংজ্ঞা"],["words","শব্দ"],["favorites","★ ফেভারিট"],["weak","দুর্বল"]];
+var BOTTOM=[["home","হোম","⌂"],["library","লাইব্রেরী","▦"],["suggestion","সাজেশন","✎"],["analysis","বিশ্লেষণ","◧"],["favorites","ফেভারিট","★"],["summary","সামারি","☰"],["weak","দুর্বল","↺"]];
+function navLabel(t){
+  if(t[0]==="weak"&&weakCards().length)return t[1]+" ("+bn(weakCards().length)+")";
+  if(t[0]==="favorites"&&favCount())return t[1]+" ("+bn(favCount())+")";
+  return t[1];
+}
 function navActive(v){
   if(v==="kitab"||v==="questions")return "library";
   return v;
@@ -2655,24 +2907,24 @@ function navActive(v){
 function render(keepScroll){
   var y=window.scrollY,active=navActive(state.view);
   document.getElementById("mainnav").innerHTML=NAV.map(function(t){
-    var label=t[1]+(t[0]==="weak"&&weakCards().length?" ("+bn(weakCards().length)+")":"");
+    var label=navLabel(t);
     return '<button type="button" data-nav="'+t[0]+'" aria-pressed="'+(active===t[0])+'" class="'+(active===t[0]?"on":"")+'">'+label+"</button>";
   }).join("");
   document.getElementById("mobilemenu").innerHTML=NAV.map(function(t){
-    var label=t[1]+(t[0]==="weak"&&weakCards().length?" ("+bn(weakCards().length)+")":"");
+    var label=navLabel(t);
     return '<button type="button" data-nav="'+t[0]+'" aria-pressed="'+(active===t[0])+'" class="'+(active===t[0]?"on":"")+'">'+label+"</button>";
   }).join("");
   document.getElementById("mobilemenu").className="mobilemenu"+(state.menuOpen?" open":"");
   document.getElementById("burger").setAttribute("aria-expanded",state.menuOpen?"true":"false");
   document.getElementById("bottomnav").innerHTML=BOTTOM.map(function(t){
-    var label=t[1]+(t[0]==="weak"&&weakCards().length?" ("+bn(weakCards().length)+")":"");
+    var label=(t[0]==="favorites"&&favCount())?t[1]+" "+bn(favCount()):navLabel(t);
     return '<button type="button" data-nav="'+t[0]+'" aria-pressed="'+(active===t[0])+'" class="'+(active===t[0]?"on":"")+'"><span class="ic" aria-hidden="true">'+t[2]+"</span>"+label+"</button>";
   }).join("");
-  document.getElementById("footinfo").textContent="কার্ড পেরেছেন "+bn(knownCount())+"/"+bn(CARDS.length)+"টি · দুর্বল "+bn(weakCards().length)+"টি · চিহ্ন এই ব্রাউজারেই সেভ থাকে";
+  document.getElementById("footinfo").textContent="কার্ড পেরেছেন "+bn(knownCount())+"/"+bn(CARDS.length)+"টি · দুর্বল "+bn(weakCards().length)+"টি · ★ ফেভারিট "+bn(favCount())+"টি · চিহ্ন এই ব্রাউজারেই সেভ থাকে";
   var app=document.getElementById("app");
   app.innerHTML=state.view==="home"?homeHTML():state.view==="library"?libraryHTML():state.view==="kitab"?kitabHTML():
     state.view==="questions"?questionsHTML():state.view==="suggestion"?suggestionHTML():state.view==="analysis"?analysisHTML():state.view==="summary"?summaryHTML():
-    state.view==="defs"?defsHTML():state.view==="words"?wordsHTML():weakHTML();
+    state.view==="defs"?defsHTML():state.view==="words"?wordsHTML():state.view==="favorites"?favoritesHTML():weakHTML();
   bindInputs();
   if(keepScroll)window.scrollTo(0,y);
 }
@@ -2712,7 +2964,7 @@ function parseRoute(hash){
     if(parts[1]==="open"&&parts[2])return{view:"analysis",anaOpen:parts.slice(2).join("/")};
     return{view:"analysis",anaOpen:""};
   }
-  if(["library","defs","words","weak"].indexOf(parts[0])>=0)return{view:parts[0]};
+  if(["library","defs","words","weak","favorites"].indexOf(parts[0])>=0)return{view:parts[0]};
   return null;
 }
 function setStateFromRoute(r){
@@ -2800,6 +3052,37 @@ document.getElementById("app").addEventListener("click",function(e){
   var b=e.target.closest("button[data-act]");if(!b)return;
   var act=b.dataset.act;
   if(act==="nav"){go(b.dataset.view);return;}
+  if(act==="fav"){
+    var fk=b.dataset.favkey;
+    if(!progress.favs)progress.favs={};
+    if(progress.favs[fk])delete progress.favs[fk];else progress.favs[fk]={t:Date.now()};
+    saveProgress();render(true);return;
+  }
+  if(act==="favfilter"){state.favFilter=b.dataset.id;render(true);return;}
+  if(act==="favtype"){state.favType=b.dataset.id;render(true);return;}
+  if(act==="favopen"){favOpen[b.dataset.favkey]=!favOpen[b.dataset.favkey];render(true);return;}
+  if(act==="favgo"){
+    var it=favResolve(b.dataset.favkey);if(!it)return;
+    if(it.cardId){
+      var fc=cardById(it.cardId);
+      if(fc&&fc.id.indexOf("sug-")===0){state.kitab=fc.kitab;state.sugOpen="kitabextra:"+fc.id;
+        go("kitab",{scrollToId:"acc-kitabextra:"+fc.id});return;}
+      if(fc&&fc.id.indexOf("ana-")===0){go("analysis");return;}
+      if(fc){state.kitab=fc.kitab;state.year=fc.year;
+        go("questions",{after:function(){
+          var el=document.getElementById("card-q:"+fc.id);
+          if(el){el.scrollIntoView({behavior:"auto",block:"start"});el.style.boxShadow="0 0 0 3px var(--gold)";setTimeout(function(){el.style.boxShadow="";},2500);}
+        }});return;}
+    }
+    if(it.defId){state.defSearch="";state.highlightDef=it.defId;state.revealed[it.defId]=true;
+      go("defs",{scrollToId:"def-"+it.defId});return;}
+    if(it.wordIdx!=null){state.wordSearch=WORDS[it.wordIdx].meaning;go("words");return;}
+    if(it.anaOpen){go("analysis",{anaOpen:it.anaOpen,scrollToId:"acc-"+it.anaOpen});return;}
+    if(it.summaryKitab){state.summaryKitab=it.summaryKitab;go("summary");return;}
+    if(it.view){go(it.view);return;}
+    go("home");return;
+  }
+
   if(act==="back"){
     if(currentDepth>0){history.back();return;}
     if(b.dataset.fallback==="kitab")go("kitab");else go(b.dataset.fallback||"home");
