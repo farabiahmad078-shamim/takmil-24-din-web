@@ -51,8 +51,6 @@ main{width:100%;max-width:none;margin:0 auto;padding:1.25rem clamp(.8rem,3vw,3re
 .tag{background:var(--surface2);border-radius:999px;padding:.12rem .7rem;font-weight:600;font-size:.85rem}
 .tag.gold{background:var(--gold-bg);color:var(--gold)}
 .tag.known{background:var(--accent);color:var(--on-accent)}
-.tag.weak{background:var(--weak);color:#fff}
-:root[data-theme="dark"] .tag.weak{color:#1a0d0a}
 /* header */
 header.top{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;box-shadow:0 4px 18px rgba(7,22,51,.35)}
 header.top .inner{width:100%;max-width:110rem;margin:0 auto;display:flex;align-items:center;gap:1rem;padding:.55rem clamp(.8rem,3vw,3rem)}
@@ -168,9 +166,6 @@ mark.hl{background:var(--hl);color:inherit;border-radius:.25rem;padding:0 .15rem
 .qfoot{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.1rem;border-top:1px solid var(--border);padding-top:.95rem}
 .mark-known{background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.42rem 1.3rem;font-weight:700}
 .mark-known.on{background:var(--accent);color:var(--on-accent)}
-.mark-weak{background:var(--weak-bg);color:var(--weak);border:1px solid var(--weak);border-radius:999px;padding:.42rem 1.3rem;font-weight:700}
-.mark-weak.on{background:var(--weak);color:#fff}
-:root[data-theme="dark"] .mark-weak.on{color:#1a0d0a}
 .qgrid{display:grid;gap:1.4rem;align-items:start}
 @media(min-width:1280px){.qgrid{grid-template-columns:1fr 1fr}}
 /* misc lists */
@@ -229,7 +224,6 @@ ol.chapters li+li{margin-top:.6rem}
 @media(min-width:1024px){.defgrid{grid-template-columns:1fr 1fr}}
 article.def.hl{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
 .defchip-known{background:var(--accent-bg)!important;color:var(--accent)!important;border-color:var(--accent)!important}
-.defchip-weak{background:var(--weak-bg)!important;color:var(--weak)!important;border-color:var(--weak)!important}
 .dtable{border:1px solid var(--border);border-radius:1rem;overflow:hidden}
 .drow{display:grid;gap:.25rem;padding:.8rem 1rem;border-top:1px solid var(--border);font-size:1rem;background:var(--surface)}
 .drow:first-child{border-top:none}
@@ -351,7 +345,7 @@ ol.ans li::marker{color:var(--accent)}
 .mone h4{color:var(--accent)}
 .mone ul{font-size:1rem;line-height:1.85;margin-top:.35rem}
 .qfoot{border-top:none;margin-top:.9rem;padding-top:.35rem;gap:.5rem}
-.mark-known,.mark-weak{border:none;padding:.48rem 1.2rem;font-size:.98rem;min-height:2.7rem}
+.mark-known{border:none;padding:.48rem 1.2rem;font-size:.98rem;min-height:2.7rem}
 /* তালিকা ও অন্যান্য অংশ: দাগের বদলে ফাঁক ও আভা */
 .search{border:none;background:var(--surface);box-shadow:var(--shadow);border-radius:.95rem;padding:.68rem 1rem;font-size:1.05rem}
 .search:focus{box-shadow:0 0 0 2px var(--accent)}
@@ -419,8 +413,70 @@ ol.ans .ans-text{flex:1;min-width:0}
  .favbtn.small{width:2.45rem;height:2.45rem;min-height:2.45rem}
  .favitem{border:none;border-radius:1.05rem;padding:1rem 1.05rem}
  .favbody{font-size:1.02rem;line-height:1.85}
- nav.bottom .inner{grid-template-columns:repeat(7,1fr)}
- nav.bottom button{font-size:.68rem}
+ nav.bottom .inner{grid-template-columns:repeat(6,1fr)}
+ nav.bottom button{font-size:.72rem}
+}
+/* ইনফোগ্রাফিক: এক নজরে বোঝা — টাইমলাইন, তুলনা-বার, ডোনাট, হিট-বার */
+.info{margin-top:1.1rem}
+.tl{position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:.35rem;margin-top:1rem}
+.tl:before{content:"";position:absolute;left:3%;right:3%;top:1.02rem;height:3px;border-radius:99px;background:var(--accent-bg)}
+.tl button{position:relative;display:flex;flex-direction:column;align-items:center;gap:.28rem;padding:.05rem .1rem .55rem;text-align:center;border-radius:.85rem;min-height:0}
+.tl .dot{width:2.1rem;height:2.1rem;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-size:1rem;box-shadow:0 0 0 4px var(--surface);z-index:1}
+.tl .tn{font-weight:700;font-size:1.02rem;line-height:1.35}
+.tl .ty{font-size:.86rem;color:var(--dim);line-height:1.45}
+.tl button:hover .tn{color:var(--accent)}
+.chiprow{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.75rem;align-items:center}
+.infochip{background:var(--surface2);border-radius:999px;padding:.22rem .85rem;font-size:.96rem;font-weight:600}
+.resbadge{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:.22rem .95rem;font-weight:700;font-size:.96rem}
+.resbadge.peace{background:var(--gold-bg);color:var(--gold)}
+.resbadge.hard{background:var(--weak-bg);color:var(--weak)}
+.causeline{margin-top:.75rem;font-size:1.04rem;line-height:1.75}
+.vs{margin-top:.9rem;background:var(--surface2);border-radius:1rem;padding:.95rem 1.05rem}
+.vs .vsrow{display:grid;grid-template-columns:7.4rem 1fr auto;gap:.65rem;align-items:center;margin-top:.55rem}
+.vs .vsrow:first-child{margin-top:0}
+.vs .vlab{font-weight:700;font-size:1rem}
+.vs .vtrack{height:1.1rem;border-radius:99px;background:var(--surface);overflow:hidden}
+.vs .vfill{display:block;height:100%;border-radius:99px;min-width:.65rem}
+.vs .vfill.us{background:var(--accent)}
+.vs .vfill.them{background:var(--weak)}
+.vs .vnum{font-weight:700;font-size:1.08rem;white-space:nowrap}
+.vsnote{margin-top:.65rem;color:var(--dim);font-size:.98rem;line-height:1.7}
+.repbar{margin-top:.85rem}
+.repbar .rbtrack{height:.85rem;border-radius:99px;background:var(--surface2);overflow:hidden}
+.repbar .rbfill{display:block;height:100%;background:var(--accent);border-radius:99px}
+.repbar .rblab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem;font-size:.96rem;color:var(--dim);margin-top:.32rem}
+.donutwrap{display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;margin-top:1.1rem}
+.donut{width:11.5rem;height:11.5rem;flex-shrink:0}
+.dlegend{flex:1;min-width:15rem;display:grid;gap:.5rem}
+.dlegend .dl{display:flex;align-items:center;gap:.65rem;font-size:1.02rem}
+.dlegend .sw{width:1.05rem;height:1.05rem;border-radius:.32rem;flex-shrink:0}
+.dlegend .dl b{margin-inline-start:auto;font-size:1.08rem}
+.heat{display:grid;gap:.7rem;margin-top:1.1rem}
+.heat .hrow{display:grid;grid-template-columns:11rem 1fr auto;gap:.8rem;align-items:center}
+.heat .hname{font-weight:700;font-size:1.02rem;line-height:1.4}
+.heat .hname span{display:block;font-weight:400;color:var(--dim);font-size:.92rem;line-height:1.5}
+.heat .htrack{height:1.2rem;border-radius:99px;background:var(--surface2);overflow:hidden}
+.heat .hfill{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.heat .hnum{font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:.45rem}
+@media(max-width:900px){
+ .tl{grid-template-columns:repeat(4,1fr);gap:.55rem}
+ .tl:before{display:none}
+ .tl button{background:var(--surface2);padding:.75rem .25rem .65rem;min-height:3.2rem}
+ .tl .dot{box-shadow:none;width:2rem;height:2rem}
+ .tl .tn{font-size:.99rem}
+ .tl .ty{font-size:.84rem}
+ .infochip{background:var(--surface)}
+ .vs{background:var(--surface);padding:.9rem .95rem}
+ .vs .vtrack{background:var(--surface2)}
+ .vs .vsrow{grid-template-columns:5.4rem 1fr auto;gap:.5rem}
+ .vs .vlab{font-size:.96rem}
+ .donutwrap{flex-direction:column;align-items:center;gap:1rem}
+ .donut{width:12.5rem;height:12.5rem}
+ .dlegend{width:100%;min-width:0}
+ .heat .hrow{grid-template-columns:1fr auto;grid-template-areas:"n v" "t t";gap:.35rem .7rem}
+ .heat .hname{grid-area:n}
+ .heat .hnum{grid-area:v}
+ .heat .htrack{grid-area:t}
 }
 @media print{header.top,nav.bottom,.toolbar,footer.site,.backbar,.favbtn{display:none}main{padding-bottom:1rem}}
 </style>
@@ -1544,7 +1600,7 @@ const NIGHT_CHECK = [
 "শব্দ ও তারকিবের অংশ থেকে কঠিন শব্দগুলো ঝালাই করুন।",
 "সংজ্ঞা: লুগাতান-শারআন জোড়া মিলিয়ে ১০টি সংজ্ঞা বলুন।",
 "ইখতিলাফি মাসআলায় কোন ইমাম কোন দিকে — ছকটা এক নজরে দেখুন।",
-"দুর্বল চিহ্ন দেওয়া কার্ডগুলো শুধু সারকথা পড়ে শেষ করুন।",
+"★ ফেভারিটে সেভ করা কার্ডগুলো শুধু সারকথা পড়ে শেষ করুন।",
 "পরীক্ষার সময় ও জায়গা নিশ্চিত করুন; কলম-প্রবেশপত্র গুছিয়ে রাখুন।",
 "তাড়াতাড়ি ঘুমান — পরীক্ষার হলে সতেজ মাথাই সবচেয়ে বড় প্রস্তুতি।"
 ];
@@ -1983,21 +2039,21 @@ var ANA_STATS=[
 {kitab:"তিরমিযী ১ম",sub:383,rep:193,note:"তাহারাত থেকে ২৭টি, সালাত থেকে ২৬টি উপপ্রশ্ন এসেছে।",top:[["ইহরাম অবস্থায় বিয়ে",4,"t1-17-5"],["যায়েদ ইবনে আরকামের হাদীসে ইযতিরাব",4,"ana-zayd"],["ইস্তিঞ্জাখানা থেকে বের হয়ে ইস্তিগফারের কারণ",4,"ana-ghufranak"],["আবূ ঈসার পরিচয়",4,"ana-abuisa"]]}
 ];
 var MAGHAZI=[
-{name:"বদর",year:"২ হিজরি, ১৭ রমজান",cause:"কুরাইশের বাণিজ্য কাফেলা আটকাতে বের হয়ে আবূ জাহলের বাহিনীর মুখোমুখি",nums:"মুসলিম প্রায় ৩১৩ জন, কুরাইশ প্রায় ১০০০ জন",result:"মুসলিমদের সুস্পষ্ট বিজয়; কুরাইশের ৭০ জন নিহত, ৭০ জন বন্দি",card:"b2-17-1",freq:"বদর ৪ বার এসেছে",
+{name:"বদর",year:"২ হিজরি, ১৭ রমজান",cause:"কুরাইশের বাণিজ্য কাফেলা আটকাতে বের হয়ে আবূ জাহলের বাহিনীর মুখোমুখি",nums:"মুসলিম প্রায় ৩১৩ জন, কুরাইশ প্রায় ১০০০ জন",result:"মুসলিমদের সুস্পষ্ট বিজয়; কুরাইশের ৭০ জন নিহত, ৭০ জন বন্দি",card:"b2-17-1",freq:"বদর ৪ বার এসেছে",place:"বদর প্রান্তর (মদিনা থেকে দক্ষিণ-পশ্চিমে)",us:313,them:1000,foe:"কুরাইশ",resShort:"সুস্পষ্ট বিজয়",resKind:"",
  detail:["প্রথম বড় যুদ্ধ; কুরআন একে “ইয়াওমুল ফুরকান” বলেছে।","মুসলিমদের হাতে ঘোড়া মাত্র ২টি, উট ৭০টি — পালা করে চড়তেন।","আবূ জাহল, উতবা, শায়বাসহ কুরাইশ নেতারা নিহত হন।","বন্দিদের মুক্তিপণে ছাড়া হয়; যারা লিখতে জানত, দশ মুসলিম শিশুকে লেখা শেখানোই ছিল মুক্তিপণ।"]},
-{name:"উহুদ",year:"৩ হিজরি, শাওয়াল",cause:"বদরের প্রতিশোধ নিতে কুরাইশের মদিনা আক্রমণ",nums:"মুসলিম প্রায় ৭০০ জন, কুরাইশ প্রায় ৩০০০ জন",result:"শুরুতে মুসলিমদের এগিয়ে থাকা, শেষে বড় ক্ষতি; কুরাইশ মদিনা দখল ছাড়াই ফিরে যায়",card:"ana-uhud-joy",freq:"উহুদে জয় কার — ৩ বার এসেছে",
+{name:"উহুদ",year:"৩ হিজরি, শাওয়াল",cause:"বদরের প্রতিশোধ নিতে কুরাইশের মদিনা আক্রমণ",nums:"মুসলিম প্রায় ৭০০ জন, কুরাইশ প্রায় ৩০০০ জন",result:"শুরুতে মুসলিমদের এগিয়ে থাকা, শেষে বড় ক্ষতি; কুরাইশ মদিনা দখল ছাড়াই ফিরে যায়",card:"ana-uhud-joy",freq:"উহুদে জয় কার — ৩ বার এসেছে",place:"উহুদ পাহাড়ের পাদদেশ, মদিনা",us:700,them:3000,foe:"কুরাইশ",resShort:"বড় ক্ষতি, মদিনা রক্ষা",resKind:"hard",
  detail:["তীরন্দাজদের গিরিপথ ছাড়াই মোড় ঘুরিয়ে দেয়।","হামযা (রা.)সহ ৭০ জন সাহাবি শহিদ হন।","নবীজি ﷺ আহত হন, দাঁত ভাঙে; তবু মাঠ ছাড়েননি।","কুরআনের আলে ইমরান সূরায় এই যুদ্ধের বিস্তারিত বিশ্লেষণ আছে।"]},
-{name:"খন্দক (আহযাব)",year:"৫ হিজরি, শাওয়াল",cause:"কুরাইশ, গাতাফান ও বনু নাদিরের জোট মদিনা ধ্বংসে আসে",nums:"মুসলিম প্রায় ৩০০০ জন, জোট বাহিনী প্রায় ১০,০০০ জন",result:"খন্দক খুঁড়ে প্রতিরক্ষা; ঝড় ও মতভেদে জোট ভেঙে ফিরে যায়",card:"b2-26-1",freq:"খন্দক ৪ না ৫ হিজরি — ৩ বার এসেছে",
+{name:"খন্দক (আহযাব)",year:"৫ হিজরি, শাওয়াল",cause:"কুরাইশ, গাতাফান ও বনু নাদিরের জোট মদিনা ধ্বংসে আসে",nums:"মুসলিম প্রায় ৩০০০ জন, জোট বাহিনী প্রায় ১০,০০০ জন",result:"খন্দক খুঁড়ে প্রতিরক্ষা; ঝড় ও মতভেদে জোট ভেঙে ফিরে যায়",card:"b2-26-1",freq:"খন্দক ৪ না ৫ হিজরি — ৩ বার এসেছে",place:"মদিনার উত্তর সীমান্তে খন্দক",us:3000,them:10000,foe:"জোট বাহিনী",resShort:"প্রতিরক্ষায় সফল",resKind:"",
  detail:["সালমান ফারসি (রা.)-এর পরামর্শে মদিনার উত্তর দিকে খন্দক খোঁড়া হয়।","প্রায় এক মাস অবরোধ; সরাসরি বড় যুদ্ধ হয়নি।","বনু কুরাইযার বিশ্বাসঘাতকতায় ভেতরে সংকট তৈরি হয়।","সাল ৫ হিজরি — জুমহুরের মত; কেউ ৪ হিজরি বলেছেন বয়স গণনার ভিন্নতায়।"]},
-{name:"হুদায়বিয়া",year:"৬ হিজরি, জিলকদ",cause:"উমরার উদ্দেশ্যে মক্কা যাত্রা, কুরাইশের বাধা",nums:"মুসলিম প্রায় ১৪০০ জন (যুদ্ধের সাজ ছাড়া)",result:"দশ বছরের সন্ধি; কুরআনের ভাষায় “সুস্পষ্ট বিজয়”",card:"ana-hudaybiya",freq:"বাইয়াতে রিদওয়ান ও শর্ত — ৪ বার এসেছে",
+{name:"হুদায়বিয়া",year:"৬ হিজরি, জিলকদ",cause:"উমরার উদ্দেশ্যে মক্কা যাত্রা, কুরাইশের বাধা",nums:"মুসলিম প্রায় ১৪০০ জন (যুদ্ধের সাজ ছাড়া)",result:"দশ বছরের সন্ধি; কুরআনের ভাষায় “সুস্পষ্ট বিজয়”",card:"ana-hudaybiya",freq:"বাইয়াতে রিদওয়ান ও শর্ত — ৪ বার এসেছে",place:"হুদায়বিয়া (মক্কার কাছে)",us:1400,numsNote:"যুদ্ধের সাজ ছাড়া উমরার যাত্রা ছিল; সরাসরি যুদ্ধ হয়নি।",resShort:"দশ বছরের সন্ধি",resKind:"peace",
  detail:["গাছের নিচে বাইয়াতে রিদওয়ান হয়।","শর্ত বাহ্যত কঠিন হলেও শান্তিতে দাওয়াত ছড়িয়ে পড়ে।","এরপর খায়বার বিজয় ও বিভিন্ন রাজার কাছে দাওয়াতের চিঠি পাঠানো হয়।"]},
-{name:"খায়বার",year:"৭ হিজরি, মুহররম",cause:"খায়বারের ইহুদিদের ষড়যন্ত্র ও মদিনার নিরাপত্তা",nums:"মুসলিম প্রায় ১৬০০ জন",result:"দুর্গগুলো একে একে বিজয়; ফসলের অর্ধেকের শর্তে ইহুদিদের থাকতে দেওয়া হয়",card:"b2-26-2",freq:"খায়বারের অবস্থান ও হুকুম বারবার আসে",
+{name:"খায়বার",year:"৭ হিজরি, মুহররম",cause:"খায়বারের ইহুদিদের ষড়যন্ত্র ও মদিনার নিরাপত্তা",nums:"মুসলিম প্রায় ১৬০০ জন",result:"দুর্গগুলো একে একে বিজয়; ফসলের অর্ধেকের শর্তে ইহুদিদের থাকতে দেওয়া হয়",card:"b2-26-2",freq:"খায়বারের অবস্থান ও হুকুম বারবার আসে",place:"খায়বার (মদিনার উত্তরে)",us:1600,numsNote:"দুর্গে অবস্থানরত প্রতিপক্ষের নির্দিষ্ট সংখ্যা জানা নেই।",resShort:"দুর্গ বিজয়",resKind:"",
  detail:["আলি (রা.)-এর হাতে কামুস দুর্গ বিজয় হয়।","মুতআ ও গৃহপালিত গাধার গোশত হারাম হওয়ার ঘোষণা এই অভিযানেই।","সাফিয়া (রা.)-কে মুক্ত করে নবীজি ﷺ বিয়ে করেন।"]},
-{name:"মুতা",year:"৮ হিজরি, জুমাদাল উলা",cause:"বসরার শাসকের কাছে পাঠানো দূত হারিস ইবনে উমায়র (রা.)-কে হত্যা",nums:"মুসলিম ৩০০০ জন, রোমান ও আরব মিত্র প্রায় ১,০০,০০০ (বর্ণনাভেদে)",result:"তিন সেনাপতি শহিদ; খালিদ ইবনে ওয়ালিদ (রা.) কৌশলে বাহিনী ফিরিয়ে আনেন",card:"",freq:"তিন সেনাপতির শাহাদাতের ঘটনা আসে",
+{name:"মুতা",year:"৮ হিজরি, জুমাদাল উলা",cause:"বসরার শাসকের কাছে পাঠানো দূত হারিস ইবনে উমায়র (রা.)-কে হত্যা",nums:"মুসলিম ৩০০০ জন, রোমান ও আরব মিত্র প্রায় ১,০০,০০০ (বর্ণনাভেদে)",result:"তিন সেনাপতি শহিদ; খালিদ ইবনে ওয়ালিদ (রা.) কৌশলে বাহিনী ফিরিয়ে আনেন",card:"",freq:"তিন সেনাপতির শাহাদাতের ঘটনা আসে",place:"মুতা (শাম অঞ্চল)",us:3000,them:100000,foe:"রোমান ও মিত্র",resShort:"কৌশলী প্রত্যাবর্তন",resKind:"hard",
  detail:["সেনাপতি: যায়েদ ইবনে হারিসা, জাফর ইবনে আবী তালিব, আবদুল্লাহ ইবনে রাওয়াহা (রা.) — তিনজনই শহিদ।","খালিদ (রা.) পতাকা নিয়ে বাহিনীকে ধ্বংসের হাত থেকে বাঁচান; নবীজি ﷺ তাঁকে “সাইফুল্লাহ” উপাধি দেন।","নবীজি ﷺ মদিনায় বসেই ওহির মাধ্যমে যুদ্ধের খবর জানিয়ে দেন।"]},
-{name:"মক্কা বিজয়",year:"৮ হিজরি, রমজান",cause:"কুরাইশের মিত্র বনু বকর হুদায়বিয়ার সন্ধি ভেঙে খুযাআ গোত্রে আক্রমণ করে",nums:"মুসলিম প্রায় ১০,০০০ জন",result:"প্রায় বিনা রক্তপাতে মক্কা বিজয়; সাধারণ ক্ষমা ঘোষণা",card:"",freq:"সাধারণ ক্ষমা ও কাবা শরিফ পবিত্র করার ঘটনা আসে",
+{name:"মক্কা বিজয়",year:"৮ হিজরি, রমজান",cause:"কুরাইশের মিত্র বনু বকর হুদায়বিয়ার সন্ধি ভেঙে খুযাআ গোত্রে আক্রমণ করে",nums:"মুসলিম প্রায় ১০,০০০ জন",result:"প্রায় বিনা রক্তপাতে মক্কা বিজয়; সাধারণ ক্ষমা ঘোষণা",card:"",freq:"সাধারণ ক্ষমা ও কাবা শরিফ পবিত্র করার ঘটনা আসে",place:"মক্কা",us:10000,numsNote:"কুরাইশ প্রায় প্রতিরোধ ছাড়াই আত্মসমর্পণ করে।",resShort:"বিনা রক্তপাতে বিজয়",resKind:"",
  detail:["“আজ তোমাদের প্রতি কোনো অভিযোগ নেই” — সাধারণ ক্ষমা।","কাবা শরিফ থেকে মূর্তি সরিয়ে তাওহিদ প্রতিষ্ঠা করা হয়।","বিলাল (রা.) কাবার ছাদে উঠে আযান দেন।"]},
-{name:"তাবুক",year:"৯ হিজরি, রজব",cause:"রোমানদের আক্রমণের খবরে প্রতিরোধে যাত্রা",nums:"মুসলিম প্রায় ৩০,০০০ জন (সবচেয়ে বড় বাহিনী)",result:"রোমান বাহিনী আসেনি; আশপাশের গোত্রের সঙ্গে সন্ধি করে ফেরা",card:"",freq:"কঠিন সময়ের যুদ্ধ ও মুনাফিকদের অজুহাত আসে",
+{name:"তাবুক",year:"৯ হিজরি, রজব",cause:"রোমানদের আক্রমণের খবরে প্রতিরোধে যাত্রা",nums:"মুসলিম প্রায় ৩০,০০০ জন (সবচেয়ে বড় বাহিনী)",result:"রোমান বাহিনী আসেনি; আশপাশের গোত্রের সঙ্গে সন্ধি করে ফেরা",card:"",freq:"কঠিন সময়ের যুদ্ধ ও মুনাফিকদের অজুহাত আসে",place:"তাবুক (শামের সীমান্তে)",us:30000,numsNote:"রোমান বাহিনী মাঠেই আসেনি; এটি ছিল সবচেয়ে বড় মুসলিম বাহিনী।",resShort:"সন্ধি করে প্রত্যাবর্তন",resKind:"peace",
  detail:["প্রচণ্ড গরম ও ফসল পাকার মৌসুম — “জাইশুল উসরা” (কষ্টের বাহিনী)।","উসমান (রা.) বিপুল সম্পদ দিয়ে বাহিনী সাজান।","তিনজন সাহাবির পেছনে থেকে যাওয়া ও তওবা কবুলের ঘটনা তাওবা সূরায় আছে।"]}
 ];
 var ANA_IKHT=[
@@ -2075,6 +2131,53 @@ function anaCardAcc(key,label,count,cardId){
   if(!c)return anaAccHTML(key,title,"",'<p class="dim">উত্তর শীঘ্রই যোগ হবে।</p>');
   return anaAccHTML(key,title,esc(c.summary||c.question),cardHTML(c,null,"ana"));
 }
+/* ইনফোগ্রাফিক: মাগাযী টাইমলাইন, সৈন্য-তুলনা বার, নম্বর-ডোনাট, অধ্যায় হিট-বার (inline SVG/CSS) */
+function magTimelineHTML(){
+  var h='<div class="info"><h4>এক নজরে মাগাযী — ২ হিজরি থেকে ৯ হিজরি</h4><p class="dim small" style="margin-top:.25rem">গাযওয়ায় চাপ দিলে সেই গাযওয়ার বিস্তারিত কার্ড খুলবে — যেখানে দুই পক্ষের সৈন্য-সংখ্যা জানা, সেখানে তুলনা-বারসহ।</p><div class="tl">';
+  MAGHAZI.forEach(function(m,i){
+    var parts=m.year.split(", ");
+    h+='<button type="button" data-act="magjump" data-key="mag'+i+'" aria-label="'+esc(m.name)+", "+esc(m.year)+' — বিস্তারিত দেখুন"><span class="dot">'+esc(parts[0].split(" ")[0])+'</span><span class="tn">'+esc(m.name.split(" (")[0])+'</span><span class="ty">'+esc(parts[0])+"<br>"+esc(parts[1]||"")+"</span></button>";
+  });
+  return h+"</div></div>";
+}
+function magInfoHTML(m){
+  var h='<div class="chiprow"><span class="infochip">সন · '+esc(m.year)+'</span><span class="infochip">📍 '+esc(m.place)+'</span><span class="resbadge '+(m.resKind||"")+'">'+esc(m.resShort)+"</span></div>";
+  h+='<p class="causeline"><b>কারণ:</b> '+esc(m.cause)+"</p>";
+  if(m.us&&m.them){
+    var mx=Math.max(m.us,m.them);
+    h+='<div class="vs" aria-label="সৈন্য সংখ্যার তুলনা">';
+    h+='<div class="vsrow"><span class="vlab">মুসলিম</span><span class="vtrack"><i class="vfill us" style="width:'+Math.max(4,Math.round(m.us/mx*100))+'%"></i></span><span class="vnum">'+bn(m.us)+" জন</span></div>";
+    h+='<div class="vsrow"><span class="vlab">'+esc(m.foe)+'</span><span class="vtrack"><i class="vfill them" style="width:'+Math.max(4,Math.round(m.them/mx*100))+'%"></i></span><span class="vnum">'+bn(m.them)+" জন</span></div>";
+    h+='<p class="vsnote">সংখ্যার অনুপাত প্রায় <b>১ : '+bn(Math.round(m.them/m.us*10)/10)+"</b> — ফলাফল: "+esc(m.result)+"</p></div>";
+  }else{
+    h+='<div class="chiprow"><span class="infochip">সৈন্য-সংখ্যা · '+esc(m.nums)+"</span></div>";
+    h+='<p class="vsnote">'+esc(m.numsNote||"")+" ফলাফল: "+esc(m.result)+"</p>";
+  }
+  return h;
+}
+var MARK_COLORS=["#12805c","#2e7fb8","#c9a227","#7a5fb5","#c0563b","#4a9e8f","#8a6d3b","#9aa7b8"];
+function marksDonutHTML(){
+  var total=MARKS.reduce(function(a,m){return a+m.pct;},0),acc=0,R=52,C=2*Math.PI*R;
+  var h='<div class="donutwrap"><svg class="donut" viewBox="0 0 140 140" role="img" aria-label="নম্বর বণ্টনের বৃত্তচিত্র">';
+  MARKS.forEach(function(m,i){
+    var frac=m.pct/total,len=frac*C;
+    h+='<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="'+MARK_COLORS[i%MARK_COLORS.length]+'" stroke-width="26" stroke-dasharray="'+Math.max(0,len-2).toFixed(1)+" "+(C-len+2).toFixed(1)+'" stroke-dashoffset="'+(-acc*C).toFixed(1)+'" transform="rotate(-90 70 70)"><title>'+esc(m.label)+" — "+bn(m.pct)+"%</title></circle>";
+    acc+=frac;
+  });
+  h+='<text x="70" y="67" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">মোট '+bn(total)+'%</text><text x="70" y="87" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".65">গড় বণ্টন</text></svg>';
+  h+='<div class="dlegend">'+MARKS.map(function(m,i){
+    return '<div class="dl"><span class="sw" style="background:'+MARK_COLORS[i%MARK_COLORS.length]+'"></span><span>'+esc(m.label)+"</span><b>"+bn(m.pct)+"%</b></div>";
+  }).join("")+"</div></div>";
+  return h;
+}
+function chapterHeatHTML(){
+  var h='<div class="heat">';
+  CHAPTER_YEARS.forEach(function(r,ri){
+    var yrs=r[2]==="প্রতি বছর"?20:parseInt(r[2].replace(/[০-৯]/g,function(d){return "০১২৩৪৫৬৭৮৯".indexOf(d);}),10);
+    h+='<div class="hrow"><span class="hname">'+esc(r[0])+"<span>"+esc(r[1])+'</span></span><span class="htrack"><i class="hfill" style="width:'+Math.round(yrs/20*100)+"%;opacity:"+(0.4+0.6*yrs/20).toFixed(2)+'"></i></span><span class="hnum">'+esc(r[2])+favBtn("chapteryear:"+ri,r[0]+" — "+r[1],true)+"</span></div>";
+  });
+  return h+"</div>";
+}
 function analysisHTML(){
   var h='<div class="stack">'+backBtnHTML("home")+'<section class="hero" style="padding-top:.4rem"><span class="kicker">বিশ্লেষণ · সূত্র: দিরাসাহ</span>';
   h+='<h1 style="font-size:clamp(1.8rem,3.5vw,2.5rem)">বিশ বছরের প্রশ্ন বিশ্লেষণ</h1>';
@@ -2084,22 +2187,20 @@ function analysisHTML(){
   ANA_STATS.forEach(function(s,i){
     var pct=Math.round(s.rep/s.sub*100);
     h+='<div class="boxline"><div class="row"><b style="font-size:1.15rem">'+esc(s.kitab)+'</b><span class="tag">উপপ্রশ্ন '+bn(s.sub)+'</span><span class="tag gold">পুনরাবৃত্ত '+bn(s.rep)+' ('+bn(pct)+'%)</span><span style="flex:1"></span>'+favBtn("anastat:"+i,s.kitab+" — ২০ বছরের হিসাব",true)+"</div>";
-    h+='<p class="small" style="margin-top:.45rem">'+esc(s.note)+'</p><div class="acc-list two" style="margin-top:.7rem">';
+    h+='<p class="small" style="margin-top:.45rem">'+esc(s.note)+"</p>";
+    h+='<div class="repbar"><div class="rbtrack"><i class="rbfill" style="width:'+pct+'%"></i></div><div class="rblab"><span>পুনরাবৃত্তির হার — বার যত লম্বা, পুরনো প্রশ্ন পড়া তত লাভজনক</span><span><b>'+bn(pct)+"%</b> · "+bn(s.rep)+"/"+bn(s.sub)+" উপপ্রশ্ন</span></div></div>";
+    h+='<div class="acc-list two" style="margin-top:.7rem">';
     s.top.forEach(function(t,j){h+=anaCardAcc("stat"+i+"-"+j,t[0],t[1],t[2]);});
     h+="</div></div>";
   });
   h+="</div></section>";
   /* ২) মাগাযী */
-  h+='<section class="card"><h3 style="font-size:1.45rem">২ · মাগাযীর ছক</h3><p class="dim" style="margin-top:.4rem">বুখারী ২য় পত্রে মাগাযী থেকে প্রতি বছর ২টি প্রশ্ন আসে। আগে এক ছকে সব গাযওয়া, তারপর প্রতিটির বিস্তারিত কার্ড।</p>';
-  h+='<div class="dtable" style="margin-top:1rem"><div class="drow dhead"><span>গাযওয়া</span><span>সন</span><span>কারণ</span><span>দুই পক্ষের সংখ্যা</span><span>ফলাফল</span></div>';
-  MAGHAZI.forEach(function(m,mi){
-    h+='<div class="drow"><span class="favline"><b class="grow">'+esc(m.name)+"</b>"+favBtn("mag:"+mi,"মাগাযী: "+m.name,true)+'</span><span>'+esc(m.year)+'</span><span>'+esc(m.cause)+'</span><span>'+esc(m.nums)+'</span><span>'+esc(m.result)+"</span></div>";
-  });
-  h+='</div><div class="acc-list two" style="margin-top:1rem">';
+  h+='<section class="card"><h3 style="font-size:1.45rem">২ · মাগাযী — এক নজরে</h3><p class="dim" style="margin-top:.4rem">বুখারী ২য় পত্রে মাগাযী থেকে প্রতি বছর ২টি প্রশ্ন আসে। আগে এক নজরে টাইমলাইন, তারপর প্রতিটি গাযওয়ার কার্ডে সন-মাস-স্থান, ফলাফলের ব্যাজ আর সৈন্য-সংখ্যা (দুই পক্ষের সংখ্যা জানা থাকলে তুলনা-বারে)।</p>';
+  h+=magTimelineHTML();
+  h+='<div class="acc-list two" style="margin-top:1rem">';
   MAGHAZI.forEach(function(m,i){
     var body='<div class="qcard" style="box-shadow:none"><div class="favline"><h3 class="qtitle grow" style="margin-top:0">'+esc(m.name)+' <span class="tag gold">'+esc(m.freq)+"</span></h3>"+favBtn("mag:"+i,"মাগাযী: "+m.name)+"</div>";
-    body+='<p style="margin-top:.5rem"><b>সন:</b> '+esc(m.year)+' · <b>কারণ:</b> '+esc(m.cause)+'</p>';
-    body+='<p style="margin-top:.4rem"><b>সংখ্যা:</b> '+esc(m.nums)+' · <b>ফলাফল:</b> '+esc(m.result)+'</p>';
+    body+=magInfoHTML(m);
     body+='<ul class="plain">'+m.detail.map(function(d){return "<li>• "+esc(d)+"</li>";}).join("")+"</ul></div>";
     if(m.card&&cardById(m.card))body+=cardHTML(cardById(m.card),null,"ana");
     h+=anaAccHTML("mag"+i,esc(m.name)+' <span class="tag">'+esc(m.year)+"</span>",esc(m.freq),body);
@@ -2149,10 +2250,8 @@ function analysisHTML(){
   h+='<p class="boxline" style="margin-top:.6rem">মালেক (মদিনা) → মুহাম্মদ ইবনে হাসান তাঁর ছাত্র, আবার আবূ হানিফারও ছাত্র। বুখারী → মুসলিম ও তিরমিযী তাঁর ছাত্র; আবূ দাউদ ও নাসায়ীও এই ধারার। তহাবী সবার পরে (৩য়–৪র্থ হিজরি শতক), মুযানীর মাধ্যমে শাফেয়ির ধারা পেয়েছেন।</p>';
   h+='<ul class="plain">'+TIMELINE.map(function(t,ti){return '<li class="boxline favline"><span class="grow"><b>'+esc(t[0])+'</b> — '+esc(t[1])+"</span>"+favBtn("timeline:"+ti,t[0],true)+"</li>";}).join("")+"</ul></section>";
   /* ৬) কোন অধ্যায় কত বছর */
-  h+='<section class="card"><h3 style="font-size:1.45rem">৬ · কোন অধ্যায় কত বছর এসেছে</h3><p class="dim" style="margin-top:.4rem">যে অধ্যায় যত বেশি বছর এসেছে, সেটি তত আগে পড়ুন।</p>';
-  h+='<div class="dtable" style="margin-top:1rem"><div class="drow dhead c3"><span>কিতাব</span><span>অধ্যায়</span><span>কত বছর</span></div>';
-  CHAPTER_YEARS.forEach(function(r,ri){h+='<div class="drow c3"><span><b>'+esc(r[0])+'</b></span><span>'+esc(r[1])+'</span><span class="favline"><span class="grow"><span class="tag gold">'+esc(r[2])+"</span></span>"+favBtn("chapteryear:"+ri,r[0]+" — "+r[1],true)+"</span></div>";});
-  h+="</div></section>";
+  h+='<section class="card"><h3 style="font-size:1.45rem">৬ · কোন অধ্যায় কত বছর এসেছে</h3><p class="dim" style="margin-top:.4rem">বার যত লম্বা, অধ্যায়টি তত বেশি বছর এসেছে — সেটি তত আগে পড়ুন। “প্রতি বছর” মানে ২০ বছরের সবকটিতেই এসেছে।</p>';
+  h+=chapterHeatHTML()+"</section>";
   /* ৭) কী আগে পড়বেন — টিক */
   h+='<section class="card"><h3 style="font-size:1.45rem">৭ · কী আগে পড়বেন — টিক দিয়ে রাখুন</h3><p class="dim" style="margin-top:.4rem">পড়া শেষ হলে টিক দিন; টিক এই ব্রাউজারেই সেভ থাকে।</p>';
   CHECK_TIERS.forEach(function(tier,ti){
@@ -2175,7 +2274,7 @@ function analysisHTML(){
   h+='<div class="stat"><b>'+bn(41)+'%</b><span>মুয়াত্তায় ইখতিলাফি প্রশ্ন — সব পত্রের মধ্যে সবচেয়ে বেশি</span></div>';
   h+='<div class="stat"><b>'+bn(35)+'%</b><span>তিরমিযী ১মে ইখতিলাফি প্রশ্ন</span></div>';
   h+='<div class="stat"><b>'+bn(33)+'%</b><span>মুসলিম ২য়ে ব্যাখ্যামূলক প্রশ্ন — সবচেয়ে বেশি</span></div>';
-  h+='</div><p class="dim" style="margin-top:.9rem">সব পত্র মিলিয়ে গড় বণ্টন:</p>'+marksHTML();
+  h+='</div><p class="dim" style="margin-top:.9rem">সব পত্র মিলিয়ে গড় বণ্টন — বৃত্তে এক নজরে:</p>'+marksDonutHTML();
   h+='<p class="boxline" style="margin-top:.9rem">কৌশল: মুয়াত্তা ও তিরমিযী ১মের জন্য ইখতিলাফের ছক মুখস্থ করুন, মুসলিম ২য়ের জন্য অর্থ-ব্যাখ্যা ঝালাই করুন, আর সব পত্রেই হরকত-তরজমার ৩১ নম্বর নিশ্চিত করুন।</p></section>';
   h+='<p class="dim small">তথ্যের সূত্র: দিরাসাহর ফেসবুক পেজের বিশ্লেষণ পোস্টসমূহ (facebook.com/dirasahorg)। উত্তরগুলো নিজের সহজ বাংলায় লেখা।</p>';
   h+=backBtnHTML("home")+"</div>";
@@ -2251,6 +2350,8 @@ var IKHT_CARD={"আমিন":"m1-26-3","রাফউল ইয়াদাই�
 var PKEY="taakmil-gh-progress-v1";
 var progress={cards:{},defs:{},days:{},checks:{},favs:{}};
 try{var saved=JSON.parse(localStorage.getItem(PKEY)||"null");if(saved&&typeof saved==="object"){progress.cards=saved.cards||{};progress.defs=saved.defs||{};progress.days=saved.days||{};progress.checks=saved.checks||{};progress.favs=saved.favs||{};}}catch(e){}
+Object.keys(progress.cards).forEach(function(k){if(progress.cards[k]==="weak")delete progress.cards[k];});
+Object.keys(progress.defs).forEach(function(k){if(progress.defs[k]==="weak")delete progress.defs[k];});
 function saveProgress(){try{localStorage.setItem(PKEY,JSON.stringify(progress));}catch(e){}}
 var theme=document.documentElement.dataset.theme==="dark"?"dark":"light";
 function applyTheme(){document.documentElement.dataset.theme=theme;try{localStorage.setItem("taakmil-theme",theme);}catch(e){}
@@ -2264,7 +2365,7 @@ function studyDayOf(key){var d=daysBetween("2027-01-01",key)+1;return d>=1&&d<=2
 function phaseOf(day){
   if(day<=10)return{n:"মূল পড়া",desc:"প্রতিদিন একটি কিতাবের বিস্তারিত প্রশ্ন — প্রথমে সংক্ষিপ্ত, তারপর পরিপূর্ণ উত্তর পড়ুন।"};
   if(day<=15)return{n:"মূল পড়া · গুছিয়ে নেওয়া",desc:"দুটি কিতাবের সামারি, মনে রাখুন লাইন, সংজ্ঞা আর কঠিন শব্দ ঝালাই করুন।"};
-  if(day<=20)return{n:"দ্বিতীয় চক্কর",desc:"২০১৭ সালের সংক্ষিপ্ত প্রশ্নের সেট পড়ুন, সঙ্গে দুর্বল কার্ডগুলো আবার দেখুন।"};
+  if(day<=20)return{n:"দ্বিতীয় চক্কর",desc:"২০১৭ সালের সংক্ষিপ্ত প্রশ্নের সেট পড়ুন, সঙ্গে ★ ফেভারিটে সেভ করা কার্ডগুলো আবার দেখুন।"};
   return{n:"ফাইনাল রিভিশন",desc:"নতুন কিছু নয় — শুধু সামারি, মনে রাখুন লাইন আর সংজ্ঞা চোখ বুলান।"};
 }
 function pairFor(day){var i=day<=15?(day-11)*2:(day-16)*2;return [KITABS[i],KITABS[i+1]].filter(Boolean);}
@@ -2276,11 +2377,8 @@ var G={harakat:true,tarjuma:true,mukhostho:true,level:"short",answer:true};
 var cardUI={}, revOpen={};
 function ui(uid){if(!cardUI[uid])cardUI[uid]={level:G.level,answer:true};return cardUI[uid];}
 function knownCount(){return CARDS.filter(function(c){return progress.cards[c.id]==="known";}).length;}
-function weakCards(){return CARDS.filter(function(c){return progress.cards[c.id]==="weak";});}
-function weakDefs(){return DEFS.filter(function(d){return progress.defs[d.id]==="weak";});}
 function kitabStats(id){var list=CARDS.filter(function(c){return c.kitab===id;});
-  return{total:list.length,known:list.filter(function(c){return progress.cards[c.id]==="known";}).length,
-         weak:list.filter(function(c){return progress.cards[c.id]==="weak";}).length};}
+  return{total:list.length,known:list.filter(function(c){return progress.cards[c.id]==="known";}).length};}
 
 /* ===== ফেভারিট (★ সেভ): যেকোনো প্রশ্ন, অংশ, সংজ্ঞা, শব্দ, বিষয় — এক জায়গায় জমা, পরীক্ষার আগের রাতে এক নজরে ===== */
 var favOpen={};
@@ -2536,7 +2634,6 @@ function cardHTML(c,num,ctx){
   h+='<span class="tag '+(c.priority===1?"gold":"")+'">'+PRIORITY_LABEL[c.priority]+'</span>';
   h+='<span class="sp"></span>';
   if(st==="known")h+='<span class="tag known">পেরেছেন ✓</span>';
-  if(st==="weak")h+='<span class="tag weak">দুর্বল</span>';
   h+=favBtn("card:"+c.id,c.topic+" — পুরো প্রশ্ন");
   h+='</div><h3 class="qtitle">'+esc(c.topic)+'</h3>';
   h+=subQuestions(c.question,c);
@@ -2564,8 +2661,7 @@ function cardHTML(c,num,ctx){
     if(c.summary)h+='<div class="favline" style="margin-top:.8rem;font-size:1.03rem"><p class="grow"><b>সারকথা:</b> '+esc(c.summary)+"</p>"+favBtn("sec:"+c.id+":summary",c.topic+" — সারকথা",true)+"</div>";
   }
   h+='<div class="qfoot"><button type="button" class="mark-known'+(st==="known"?" on":"")+'" data-act="mark" data-mark="known" data-id="'+esc(c.id)+'" aria-pressed="'+(st==="known")+'">পেরেছি ✓</button>';
-  h+='<button type="button" class="mark-weak'+(st==="weak"?" on":"")+'" data-act="mark" data-mark="weak" data-id="'+esc(c.id)+'" aria-pressed="'+(st==="weak")+'">আবার আসুক (দুর্বল)</button>';
-  h+='<span class="row" style="gap:.35rem">'+favBtn("card:"+c.id,c.topic+" — পুরো প্রশ্ন",true)+'<span class="small dim">ফেভারিট</span></span></div>';
+  h+='<span class="row" style="gap:.35rem">'+favBtn("card:"+c.id,c.topic+" — পুরো প্রশ্ন",true)+'<span class="small dim">কঠিন লাগলে ফেভারিটে সেভ করুন</span></span></div>';
   return h+"</article>";
 }
 function revHTML(c,ctx){
@@ -2637,7 +2733,6 @@ function todayLessonHTML(){
   var finalKitabs=day>=21?KITABS.slice(day===21?0:day===22?4:7,day===21?4:day===22?7:10):[];
   var dayDefs=DEFS.slice(((day-1)%10)*6,((day-1)%10)*6+6);
   var dayWords=WORDS.slice(((day-1)%10)*8,((day-1)%10)*8+8);
-  var wc=weakCards(),wd=weakDefs();
   if(dayKitab){
     var list=cardsOf(dayKitab.id,2026);
     h+='<div class="row" style="margin-top:1rem"><h3>'+esc(dayKitab.name)+'</h3><button type="button" class="pill plain" data-act="summary" data-id="'+esc(dayKitab.id)+'">কিতাবের সামারি</button>'+
@@ -2662,7 +2757,7 @@ function todayLessonHTML(){
       h+='<div><h3>'+esc(k.name)+" · ২০১৭ সালের সংক্ষিপ্ত প্রশ্ন</h3>"+toolbarHTML(list17,"home17")+
          '<div class="qgrid" style="margin-top:1.2rem">'+list17.map(function(c,i){return cardHTML(c,i+1,"home17");}).join("")+"</div></div>";
     });
-    if(wc.length)h+='<div><h3>দুর্বল কার্ড আবার দেখুন</h3><div class="acc-list two" style="margin-top:.8rem">'+wc.map(function(c){return revHTML(c,"rev16");}).join("")+"</div></div>";
+    h+='<div class="card"><h3>★ ফেভারিট আবার দেখুন</h3><p class="dim" style="margin-top:.4rem">কঠিন লাগা প্রশ্নগুলো কার্ডের ☆ তারায় সেভ করে রাখুন — এই চক্করে সেগুলোই আগে ঝালাই করুন।</p><div class="row" style="margin-top:.8rem"><button type="button" class="btn primary" data-act="nav" data-view="favorites">★ ফেভারিট খুলুন'+(favCount()?" ("+bn(favCount())+")":"")+"</button></div></div>";
     h+="</div>";
   }
   if(day>=21){
@@ -2671,8 +2766,7 @@ function todayLessonHTML(){
       h+='<div class="card"><div class="row"><h3>'+esc(k.name)+'</h3><button type="button" class="btn primary" data-act="summary" data-id="'+esc(k.id)+'">সামারি</button></div>';
       h+='<ul class="plain">'+cardsOf(k.id,2026).map(function(c){return '<li class="favline"><span class="grow"><b>'+esc(c.topic)+":</b> "+esc(c.mone)+"</span>"+favBtn("sec:"+c.id+":mone",c.topic+" — মনে রাখুন",true)+"</li>";}).join("")+"</ul></div>";
     });
-    if(wc.length)h+='<div><h3>দুর্বল কার্ড</h3><div class="acc-list two" style="margin-top:.8rem">'+wc.map(function(c){return revHTML(c,"rev21");}).join("")+"</div></div>";
-    if(wd.length)h+='<div class="card"><h3>দুর্বল সংজ্ঞা</h3><ul class="plain">'+wd.map(function(d){return '<li class="favline"><span class="grow"><b>'+esc(d.term)+"</b> — "+esc(d.shariah)+"</span>"+favBtn("def:"+d.id,"সংজ্ঞা: "+d.term,true)+"</li>";}).join("")+"</ul></div>";
+    h+='<div class="card"><h3>★ ফেভারিটের কার্ড</h3><p class="dim" style="margin-top:.4rem">সেভ করা প্রশ্ন, সংজ্ঞা আর শব্দ — পরীক্ষার আগের রাতে এগুলোই এক নজরে দেখুন।</p><div class="row" style="margin-top:.8rem"><button type="button" class="btn primary" data-act="nav" data-view="favorites">★ ফেভারিট খুলুন'+(favCount()?" ("+bn(favCount())+")":"")+"</button></div></div>";
     h+="</div>";
   }
   var dk=dateKey(2027,1,day);
@@ -2686,7 +2780,7 @@ function homeHTML(){
   var h='<div class="stack"><section class="hero">';
   h+='<div class="hero-brand">'+logoSVG("hero-logo")+'<div><span class="kicker">তাকমিল পরীক্ষা ২০২৭ · ২৪ জানুয়ারি থেকে</span>';
   h+='<h1>দশ কিতাবের প্রস্তুতি,<br>সহজ বাংলায় ধাপে ধাপে</h1></div></div>';
-  h+='<p class="lead">প্রতিটি প্রশ্নে হরকতসহ ইবারত, তরজমা, শব্দ ও তারকিব, তারপর সংক্ষিপ্ত ও পরিপূর্ণ উত্তর — বোর্ডের ধাঁচে সাজানো। কার্ড পেরেছেন '+bn(knownCount())+"/"+bn(CARDS.length)+'টি, দুর্বল '+bn(weakCards().length)+'টি।</p>';
+  h+='<p class="lead">প্রতিটি প্রশ্নে হরকতসহ ইবারত, তরজমা, শব্দ ও তারকিব, তারপর সংক্ষিপ্ত ও পরিপূর্ণ উত্তর — বোর্ডের ধাঁচে সাজানো। কার্ড পেরেছেন '+bn(knownCount())+"/"+bn(CARDS.length)+'টি, ★ ফেভারিটে সেভ করেছেন '+bn(favCount())+'টি।</p>';
   h+='<div class="row" style="margin-top:1.1rem"><button type="button" class="btn primary" data-act="gotoday">আজকের পাঠ পড়ুন</button><button type="button" class="btn" data-act="nav" data-view="library">লাইব্রেরী</button><button type="button" class="btn green" data-act="nav" data-view="suggestion">সাজেশন ও উত্তর</button><button type="button" class="btn" data-act="nav" data-view="analysis">বিশ্লেষণ</button><button type="button" class="btn" data-act="nav" data-view="favorites">★ ফেভারিট'+(favCount()?" ("+bn(favCount())+")":"")+"</button></div>";
   h+='<p class="notice"><b>অফিসিয়াল রুটিন ২০২৭:</b> ২৪ জানুয়ারি তিরমিযী ১ম থেকে ২ ফেব্রুয়ারি মুয়াত্তা পর্যন্ত (২৯ জানুয়ারি শুক্রবার মুসলিম ২য়, সকাল ৮টা–সাড়ে ১১টা)। পড়ার ছকও এই ক্রমেই সাজানো।</p></section>';
   h+='<div class="home-grid"><section><h2>কিতাবসমূহ</h2><p class="dim" style="margin:.35rem 0 .9rem">পরীক্ষার ক্রম অনুযায়ী — কিতাবে চাপ দিলে সালভিত্তিক প্রশ্ন, সামারি ও আপনার অগ্রগতি খুলবে।</p>'+kitabRowsHTML()+'</section>';
@@ -2734,11 +2828,9 @@ function kitabHTML(){
   }
   h+='<div class="home-grid"><section class="card"><h3>কিতাবের সামারি</h3><ul class="plain">'+k.summary.mone.map(function(m,mi){return '<li class="favline"><span class="grow">• '+esc(m)+"</span>"+favBtn("summary:"+k.id+":mone:"+mi,k.name+" — মনে রাখার পয়েন্ট",true)+"</li>";}).join("")+
      '</ul><div class="row" style="margin-top:1rem"><button type="button" class="btn primary" data-act="summary" data-id="'+esc(k.id)+'">পুরো সামারি পড়ুন</button></div></section>';
-  h+='<section class="card"><h3>আপনার অগ্রগতি</h3><p style="margin-top:.6rem;font-size:1.08rem">পেরেছেন <b>'+bn(st.known)+"/"+bn(st.total)+'</b>টি কার্ড · দুর্বল <b>'+bn(st.weak)+'</b>টি</p>';
-  var wk=CARDS.filter(function(c){return c.kitab===k.id&&progress.cards[c.id]==="weak";});
-  if(wk.length)h+='<div class="acc-list" style="margin-top:.9rem">'+wk.map(function(c){return revHTML(c,"kitabweak");}).join("")+"</div>";
-  else h+='<p class="dim" style="margin-top:.5rem">এই কিতাবে দুর্বল কার্ড নেই। কার্ডে “আবার আসুক” দিলে এখানে জমা হবে।</p>';
-  h+='<div class="row" style="margin-top:1rem"><button type="button" class="btn" data-act="nav" data-view="weak">সব দুর্বল কার্ড</button><button type="button" class="btn" data-act="nav" data-view="suggestion">সাজেশনে এই কিতাব</button></div></section></div>';
+  h+='<section class="card"><h3>আপনার অগ্রগতি</h3><p style="margin-top:.6rem;font-size:1.08rem">পেরেছেন <b>'+bn(st.known)+"/"+bn(st.total)+'</b>টি কার্ড</p>';
+  h+='<p class="dim" style="margin-top:.5rem">যে প্রশ্ন কঠিন লাগবে, কার্ডের ☆ তারায় চাপ দিয়ে ফেভারিটে সেভ করে রাখুন — পরীক্ষার আগের রাতে এক নজরে দেখতে পারবেন।</p>';
+  h+='<div class="row" style="margin-top:1rem"><button type="button" class="btn" data-act="nav" data-view="favorites">★ ফেভারিট দেখুন</button><button type="button" class="btn" data-act="nav" data-view="suggestion">সাজেশনে এই কিতাব</button></div></section></div>';
   h+='<section><h2>অন্য কিতাব</h2><div style="margin-top:.9rem">'+kitabRowsHTML()+'</div></section></div>';
   return h;
 }
@@ -2760,7 +2852,7 @@ function sugAccHTML(c,ctx){
   var key=ctx+":"+c.id,open=state.sugOpen===key,st=progress.cards[c.id];
   var h='<div class="acc" id="acc-'+esc(key)+'"><button type="button" class="acc-head" data-act="sugopen" data-key="'+esc(key)+'" aria-expanded="'+open+'">';
   h+='<span>'+esc(c.topic)+' <span class="tag '+(c.priority===1?"gold":"")+'">'+PRIORITY_LABEL[c.priority]+'</span> '+
-     (st==="known"?'<span class="tag known">পেরেছেন ✓</span>':st==="weak"?'<span class="tag weak">দুর্বল</span>':"")+
+     (st==="known"?'<span class="tag known">পেরেছেন ✓</span>':"")+
      '<span class="small dim" style="display:block;font-weight:400">'+esc(c.summary||c.question)+'</span></span><span class="chev">'+(open?"▾":"›")+'</span></button>';
   if(open)h+='<div class="acc-body">'+sugBackHTML(key)+cardHTML(c,null,ctx)+
     '<div class="row" style="margin-top:.7rem"><button type="button" class="btn" data-act="gotocard" data-kitab="'+esc(c.kitab)+'" data-year="'+c.year+'" data-id="'+esc(c.id)+'">প্রশ্ন পেজে যান</button></div></div>';
@@ -2832,7 +2924,7 @@ function summaryHTML(){
     h+='<div><h3>এই কিতাবের প্রশ্নগুলোর সারকথা</h3><ul class="plain">'+cardsOf(k.id,2026).map(function(c,ci){
       var st=progress.cards[c.id];
       return '<li class="boxline favline"><span class="grow"><b>'+esc(c.topic)+":</b> "+esc(c.summary)+
-        (st==="weak"?' <b style="color:var(--weak)">দুর্বল</b>':st==="known"?' <b style="color:var(--accent)">পেরেছেন ✓</b>':"")+"</span>"+favBtn("summary:"+k.id+":qsum:"+ci,c.topic+" — সারকথা",true)+"</li>";
+        (st==="known"?' <b style="color:var(--accent)">পেরেছেন ✓</b>':"")+"</span>"+favBtn("summary:"+k.id+":qsum:"+ci,c.topic+" — সারকথা",true)+"</li>";
     }).join("")+"</ul></div>";
     h+='<div class="row"><button type="button" class="backbtn" data-act="back" data-fallback="home">← ফিরে যান</button><button type="button" class="btn primary" data-act="openquestions" data-id="'+esc(k.id)+'" data-year="2026">প্রশ্ন পড়ুন</button><button type="button" class="btn" data-act="openkitab" data-id="'+esc(k.id)+'">কিতাবের পেজ</button></div></section>';
   }
@@ -2843,7 +2935,7 @@ function defsBodyHTML(){
   var list=shownDefs();
   var h='<div class="chips tight" aria-label="সব সংজ্ঞার তালিকা">'+list.map(function(d){
     var st=progress.defs[d.id];
-    return '<button type="button" class="pill'+(st==="known"?" defchip-known":st==="weak"?" defchip-weak":"")+'" data-act="defjump" data-id="'+esc(d.id)+'" aria-label="'+esc(d.term)+' সংজ্ঞায় যান">'+esc(d.term)+(DEF_FREQ[d.id]?" · "+bn(DEF_FREQ[d.id])+" বার":"")+"</button>";
+    return '<button type="button" class="pill'+(st==="known"?" defchip-known":"")+'" data-act="defjump" data-id="'+esc(d.id)+'" aria-label="'+esc(d.term)+' সংজ্ঞায় যান">'+esc(d.term)+(DEF_FREQ[d.id]?" · "+bn(DEF_FREQ[d.id])+" বার":"")+"</button>";
   }).join("")+'</div><div class="defgrid">';
   h+=list.map(function(d){
     var visible=!state.hideDefs||state.revealed[d.id],st=progress.defs[d.id];
@@ -2853,7 +2945,7 @@ function defsBodyHTML(){
     if(visible)s+='<div style="margin-top:.7rem;font-size:1.07rem"><p><b>লুগাতান (শাব্দিক):</b> '+esc(d.lugat)+'</p><p style="margin-top:.5rem"><b>শারআন (পারিভাষিক):</b> '+esc(d.shariah)+"</p></div>";
     else s+='<div class="row" style="margin-top:.8rem"><button type="button" class="btn primary" data-act="defreveal" data-id="'+esc(d.id)+'">উত্তর দেখুন</button></div>';
     s+='<div class="qfoot"><button type="button" class="mark-known'+(st==="known"?" on":"")+'" data-act="defmark" data-mark="known" data-id="'+esc(d.id)+'" aria-pressed="'+(st==="known")+'">পেরেছি ✓</button>';
-    s+='<button type="button" class="mark-weak'+(st==="weak"?" on":"")+'" data-act="defmark" data-mark="weak" data-id="'+esc(d.id)+'" aria-pressed="'+(st==="weak")+'">আবার আসুক</button>';
+    s+='<span class="row" style="gap:.35rem">'+favBtn("def:"+d.id,"সংজ্ঞা: "+d.term,true)+'<span class="small dim">কঠিন লাগলে ফেভারিটে সেভ করুন</span></span>';
     s+='<button type="button" class="pill" data-act="defstop">তালিকায় ফিরুন ↑</button></div></article>';
     return s;
   }).join("");
@@ -2883,20 +2975,10 @@ function wordsHTML(){
     '<input class="search" id="wordSearch" aria-label="শব্দ খুঁজুন" placeholder="অর্থ লিখে খুঁজুন — যেমন: সুদ, কবর, মোজা" value="'+esc(state.wordSearch)+'">'+
     '<div id="wordsBody" class="stack-sm">'+wordsBodyHTML()+"</div></div>";
 }
-function weakHTML(){
-  var wc=weakCards(),wd=weakDefs();
-  var h='<div class="stack">'+backBtnHTML("home")+'<section class="hero" style="padding-top:.4rem"><span class="kicker">দুর্বল</span><h1 style="font-size:clamp(1.8rem,3.5vw,2.5rem)">দুর্বল কার্ড</h1>'+
-    '<p class="lead">যেগুলোতে “আবার আসুক” দিয়েছেন, সেগুলো এখানে জমা থাকে। রিভিশনের সময় এগুলোই আগে পড়ুন।</p></section>';
-  if(wc.length)h+=toolbarHTML(wc,"weak")+'<div class="qgrid">'+wc.map(function(c){return cardHTML(c,null,"weak");}).join("")+"</div>";
-  else h+='<p class="card" style="font-size:1.1rem">এখনো কোনো দুর্বল কার্ড নেই। কার্ড পড়ার সময় না পারলে “আবার আসুক (দুর্বল)” চাপ দিন — সেটি এখানে চলে আসবে।</p>';
-  if(wd.length)h+='<div class="card"><h3>দুর্বল সংজ্ঞা</h3><ul class="plain">'+wd.map(function(d){return '<li class="favline"><span class="grow"><b>'+esc(d.term)+"</b> — "+esc(d.shariah)+"</span>"+favBtn("def:"+d.id,"সংজ্ঞা: "+d.term,true)+"</li>";}).join("")+"</ul></div>";
-  return h+"</div>";
-}
 
-var NAV=[["home","হোম"],["library","লাইব্রেরী"],["suggestion","সাজেশন"],["analysis","বিশ্লেষণ"],["summary","সামারি"],["defs","সংজ্ঞা"],["words","শব্দ"],["favorites","★ ফেভারিট"],["weak","দুর্বল"]];
-var BOTTOM=[["home","হোম","⌂"],["library","লাইব্রেরী","▦"],["suggestion","সাজেশন","✎"],["analysis","বিশ্লেষণ","◧"],["favorites","ফেভারিট","★"],["summary","সামারি","☰"],["weak","দুর্বল","↺"]];
+var NAV=[["home","হোম"],["library","লাইব্রেরী"],["suggestion","সাজেশন"],["analysis","বিশ্লেষণ"],["summary","সামারি"],["defs","সংজ্ঞা"],["words","শব্দ"],["favorites","★ ফেভারিট"]];
+var BOTTOM=[["home","হোম","⌂"],["library","লাইব্রেরী","▦"],["suggestion","সাজেশন","✎"],["analysis","বিশ্লেষণ","◧"],["favorites","ফেভারিট","★"],["summary","সামারি","☰"]];
 function navLabel(t){
-  if(t[0]==="weak"&&weakCards().length)return t[1]+" ("+bn(weakCards().length)+")";
   if(t[0]==="favorites"&&favCount())return t[1]+" ("+bn(favCount())+")";
   return t[1];
 }
@@ -2920,11 +3002,11 @@ function render(keepScroll){
     var label=(t[0]==="favorites"&&favCount())?t[1]+" "+bn(favCount()):navLabel(t);
     return '<button type="button" data-nav="'+t[0]+'" aria-pressed="'+(active===t[0])+'" class="'+(active===t[0]?"on":"")+'"><span class="ic" aria-hidden="true">'+t[2]+"</span>"+label+"</button>";
   }).join("");
-  document.getElementById("footinfo").textContent="কার্ড পেরেছেন "+bn(knownCount())+"/"+bn(CARDS.length)+"টি · দুর্বল "+bn(weakCards().length)+"টি · ★ ফেভারিট "+bn(favCount())+"টি · চিহ্ন এই ব্রাউজারেই সেভ থাকে";
+  document.getElementById("footinfo").textContent="কার্ড পেরেছেন "+bn(knownCount())+"/"+bn(CARDS.length)+"টি · ★ ফেভারিট "+bn(favCount())+"টি · চিহ্ন এই ব্রাউজারেই সেভ থাকে";
   var app=document.getElementById("app");
   app.innerHTML=state.view==="home"?homeHTML():state.view==="library"?libraryHTML():state.view==="kitab"?kitabHTML():
     state.view==="questions"?questionsHTML():state.view==="suggestion"?suggestionHTML():state.view==="analysis"?analysisHTML():state.view==="summary"?summaryHTML():
-    state.view==="defs"?defsHTML():state.view==="words"?wordsHTML():state.view==="favorites"?favoritesHTML():weakHTML();
+    state.view==="defs"?defsHTML():state.view==="words"?wordsHTML():state.view==="favorites"?favoritesHTML():homeHTML();
   bindInputs();
   if(keepScroll)window.scrollTo(0,y);
 }
@@ -2964,7 +3046,7 @@ function parseRoute(hash){
     if(parts[1]==="open"&&parts[2])return{view:"analysis",anaOpen:parts.slice(2).join("/")};
     return{view:"analysis",anaOpen:""};
   }
-  if(["library","defs","words","weak","favorites"].indexOf(parts[0])>=0)return{view:parts[0]};
+  if(["library","defs","words","favorites"].indexOf(parts[0])>=0)return{view:parts[0]};
   return null;
 }
 function setStateFromRoute(r){
@@ -3136,6 +3218,12 @@ document.getElementById("app").addEventListener("click",function(e){
     }else{
       go("analysis",{anaOpen:akey,keepY:window.scrollY});
     }
+    return;
+  }
+  if(act==="magjump"){
+    var mk=b.dataset.key;
+    if(state.anaOpen===mk){var mel=document.getElementById("acc-"+mk);if(mel)mel.scrollIntoView({behavior:"smooth",block:"start"});}
+    else go("analysis",{anaOpen:mk,scrollToId:"acc-"+mk});
     return;
   }
   if(act==="anaback"){
