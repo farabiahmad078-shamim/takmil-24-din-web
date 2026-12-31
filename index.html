@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="তাকমিল (দাওরায়ে হাদিস) পরীক্ষার পড়ার পেজ — ১০ কিতাবের প্রশ্ন-উত্তর, সামারি, সাজেশন, বিশ্লেষণ, সংজ্ঞা ও কঠিন শব্দের অর্থ, সহজ বাংলায়।" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%230a1f44' stroke='%23c9a227' stroke-opacity='.6'/%3E%3Cpath d='M17 50V28C17 20 24 15.5 32 10C40 15.5 47 20 47 28V50' fill='none' stroke='%23d9a92c' stroke-width='2.4'/%3E%3Cpath d='M32 12.6L33.5 14.8L32 17L30.5 14.8Z' fill='%23d9a92c'/%3E%3Cpath d='M32 39C28 36 22.5 35 18 36V47C22.5 46 28 47 32 50Z' fill='%23fbf3df'/%3E%3Cpath d='M32 39C36 36 41.5 35 46 36V47C41.5 46 36 47 32 50Z' fill='%23f0dfba'/%3E%3Cpath d='M32 18C36 24 37.5 28 36 33L32 37L28 33C26.5 28 28 24 32 18Z' fill='%231fae7a'/%3E%3Cpath d='M32 37V28' stroke='%230a1f44' stroke-width='1.6'/%3E%3Ccircle cx='32' cy='26' r='1.7' fill='%230a1f44'/%3E%3C/svg%3E" />
 <title>তাকমিল ২৪ দিন</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,7 +57,11 @@ main{width:100%;max-width:none;margin:0 auto;padding:1.25rem clamp(.8rem,3vw,3re
 header.top{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;box-shadow:0 4px 18px rgba(7,22,51,.35)}
 header.top .inner{width:100%;max-width:110rem;margin:0 auto;display:flex;align-items:center;gap:1rem;padding:.55rem clamp(.8rem,3vw,3rem)}
 .logo{display:flex;align-items:center;gap:.65rem;color:#fff;text-align:start;padding:.15rem 0}
-.logo .tile{width:2.6rem;height:2.6rem;border-radius:.65rem;background:linear-gradient(145deg,#1d4b9b,#0a1f44);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-family:"Amiri",serif;font-size:1.35rem;line-height:1;color:#fff;flex-shrink:0}
+.logo svg{width:2.7rem;height:2.7rem;display:block;flex-shrink:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.hero-brand{display:flex;align-items:center;gap:1.1rem}
+.hero-brand .hero-logo{width:5.4rem;height:5.4rem;flex-shrink:0;filter:drop-shadow(0 6px 16px rgba(10,31,68,.28))}
+.hero-brand h1{margin:.45rem 0 0}
+@media(max-width:640px){.hero-brand{gap:.85rem}.hero-brand .hero-logo{width:4.1rem;height:4.1rem}}
 .logo b{font-family:"Noto Serif Bengali",serif;font-size:1.22rem;line-height:1.15;display:block}
 .logo span{display:block;font-size:.78rem;opacity:.8;line-height:1.2}
 nav.mainnav{display:flex;gap:.25rem;margin-inline-start:1rem;flex-wrap:wrap}
@@ -399,7 +403,7 @@ nav.bottom button.on .ic{color:var(--accent)}
 <header class="top">
   <div class="inner">
     <button type="button" class="logo" id="logoBtn" aria-label="হোমে যান">
-      <span class="tile" aria-hidden="true">ك</span>
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="lgHead" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4b9b"/><stop offset="1" stop-color="#0a1f44"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="14" fill="url(#lgHead)" stroke="#c9a227" stroke-opacity=".6" stroke-width="1.2"/><path d="M17 50V28C17 20 24 15.5 32 10C40 15.5 47 20 47 28V50" fill="none" stroke="#d9a92c" stroke-width="2.4"/><path d="M32 12.6L33.5 14.8L32 17L30.5 14.8Z" fill="#d9a92c"/><path d="M32 39C28 36 22.5 35 18 36V47C22.5 46 28 47 32 50Z" fill="#fbf3df"/><path d="M32 39C36 36 41.5 35 46 36V47C41.5 46 36 47 32 50Z" fill="#f0dfba"/><path d="M21 39.5C24 38.8 27.5 39.2 29.8 40.6M21 43C24 42.3 27.5 42.7 29.8 44.1M43 39.5C40 38.8 36.5 39.2 34.2 40.6M43 43C40 42.3 36.5 42.7 34.2 44.1" fill="none" stroke="#0a1f44" stroke-opacity=".4" stroke-width="1.4" stroke-linecap="round"/><path d="M32 18C36 24 37.5 28 36 33L32 37L28 33C26.5 28 28 24 32 18Z" fill="#1fae7a"/><path d="M32 37V28" stroke="#0a1f44" stroke-width="1.6"/><circle cx="32" cy="26" r="1.7" fill="#0a1f44"/></svg>
       <span><b>তাকমিল ২৪ দিন</b><span>দাওরায়ে হাদিস · সহজ বাংলায় প্রস্তুতি</span></span>
     </button>
     <nav class="mainnav" id="mainnav" aria-label="প্রধান নেভিগেশন"></nav>
@@ -2429,10 +2433,13 @@ function todayLessonHTML(){
   h+='<label class="checkline" style="margin-top:1.4rem"><input type="checkbox" id="dayDone" data-daykey="'+dk+'"'+(progress.days[dk]?" checked":"")+"> এই দিনের পাঠ শেষ হয়েছে</label></section>";
   return h;
 }
+function logoSVG(cls){
+  return '<svg class="'+cls+'" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="lgHero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4b9b"/><stop offset="1" stop-color="#0a1f44"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="14" fill="url(#lgHero)" stroke="#c9a227" stroke-opacity=".6" stroke-width="1.2"/><path d="M17 50V28C17 20 24 15.5 32 10C40 15.5 47 20 47 28V50" fill="none" stroke="#d9a92c" stroke-width="2.4"/><path d="M32 12.6L33.5 14.8L32 17L30.5 14.8Z" fill="#d9a92c"/><path d="M32 39C28 36 22.5 35 18 36V47C22.5 46 28 47 32 50Z" fill="#fbf3df"/><path d="M32 39C36 36 41.5 35 46 36V47C41.5 46 36 47 32 50Z" fill="#f0dfba"/><path d="M21 39.5C24 38.8 27.5 39.2 29.8 40.6M21 43C24 42.3 27.5 42.7 29.8 44.1M43 39.5C40 38.8 36.5 39.2 34.2 40.6M43 43C40 42.3 36.5 42.7 34.2 44.1" fill="none" stroke="#0a1f44" stroke-opacity=".4" stroke-width="1.4" stroke-linecap="round"/><path d="M32 18C36 24 37.5 28 36 33L32 37L28 33C26.5 28 28 24 32 18Z" fill="#1fae7a"/><path d="M32 37V28" stroke="#0a1f44" stroke-width="1.6"/><circle cx="32" cy="26" r="1.7" fill="#0a1f44"/></svg>';
+}
 function homeHTML(){
   var h='<div class="stack"><section class="hero">';
-  h+='<span class="kicker">তাকমিল পরীক্ষা ২০২৭ · ২৪ জানুয়ারি থেকে</span>';
-  h+='<h1>দশ কিতাবের প্রস্তুতি,<br>সহজ বাংলায় ধাপে ধাপে</h1>';
+  h+='<div class="hero-brand">'+logoSVG("hero-logo")+'<div><span class="kicker">তাকমিল পরীক্ষা ২০২৭ · ২৪ জানুয়ারি থেকে</span>';
+  h+='<h1>দশ কিতাবের প্রস্তুতি,<br>সহজ বাংলায় ধাপে ধাপে</h1></div></div>';
   h+='<p class="lead">প্রতিটি প্রশ্নে হরকতসহ ইবারত, তরজমা, শব্দ ও তারকিব, তারপর সংক্ষিপ্ত ও পরিপূর্ণ উত্তর — বোর্ডের ধাঁচে সাজানো। কার্ড পেরেছেন '+bn(knownCount())+"/"+bn(CARDS.length)+'টি, দুর্বল '+bn(weakCards().length)+'টি।</p>';
   h+='<div class="row" style="margin-top:1.1rem"><button type="button" class="btn primary" data-act="gotoday">আজকের পাঠ পড়ুন</button><button type="button" class="btn" data-act="nav" data-view="library">লাইব্রেরী</button><button type="button" class="btn green" data-act="nav" data-view="suggestion">সাজেশন ও উত্তর</button><button type="button" class="btn" data-act="nav" data-view="analysis">বিশ্লেষণ</button></div>';
   h+='<p class="notice"><b>অফিসিয়াল রুটিন ২০২৭:</b> ২৪ জানুয়ারি তিরমিযী ১ম থেকে ২ ফেব্রুয়ারি মুয়াত্তা পর্যন্ত (২৯ জানুয়ারি শুক্রবার মুসলিম ২য়, সকাল ৮টা–সাড়ে ১১টা)। পড়ার ছকও এই ক্রমেই সাজানো।</p></section>';
