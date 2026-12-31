@@ -9,7 +9,8 @@
 <title>তাকমিল ২৪ দিন</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=Tiro+Bangla:ital@0;1&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet" />
 <script>
 (function(){try{var t=localStorage.getItem("taakmil-theme");if(t!=="light"&&t!=="dark"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();
 </script>
@@ -253,6 +254,143 @@ nav.bottom{display:none}
  .qcard{padding:1.05rem}
  .marks .ml{width:8.6rem}
  .examlist li{flex-direction:column;gap:.05rem}
+}
+/* ===== মোবাইল পড়ার UI — Muslim Bangla-র কুরআন-অনুবাদ পেজের ধাঁচে: শান্ত, বর্ডারহীন, পড়ায় মন বসে ===== */
+@media(max-width:900px){
+:root[data-theme="light"]{--bg:#f4f6f3;--surface:#ffffff;--surface2:#edf1ec;--text:#1d2a23;--dim:#65756b;--border:transparent;
+--cream:#faf3df;--cream-border:transparent;--accent-bg:#e2f1e8;--gold-bg:#f7ecd0;--weak-bg:#fae9e4;--shadow:0 1px 4px rgba(29,42,35,.06)}
+:root[data-theme="dark"]{--bg:#0e1411;--surface:#18201b;--surface2:#222c26;--text:#e9f0eb;--dim:#a4b4a9;--border:transparent;
+--cream:#282214;--cream-border:transparent;--shadow:0 1px 4px rgba(0,0,0,.28)}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"SolaimanLipi","Tiro Bangla","Hind Siliguri",sans-serif;font-size:17px;line-height:1.8}
+h1,h2,h3,h4,.serif,.logo b,.krow .kt b,.krow .num,.qbadge,.anspill,.qchip,.stat b,.banner h2{font-family:"SolaimanLipi","Tiro Bangla",serif}
+h2{font-size:1.22rem!important;line-height:1.45;color:var(--text)}
+h3{font-size:1.1rem!important;line-height:1.5}
+h4{font-size:1.02rem!important;line-height:1.5}
+.small{font-size:.92rem}.tiny{font-size:.84rem}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding:.9rem 1.1rem 7.5rem}
+.stack>*+*{margin-top:1.15rem}.stack-sm>*+*{margin-top:.85rem}
+.card,.qcard{border:none;border-radius:1.05rem;padding:1.05rem 1.1rem;box-shadow:var(--shadow);scroll-margin-top:7.5rem}
+.qcard{scroll-margin-top:8.5rem}
+/* header: হালকা, অ্যাপের মতো */
+header.top{background:var(--surface);color:var(--text);box-shadow:0 4px 16px rgba(29,42,35,.06)}
+header.top .inner{padding:.45rem 1.1rem;gap:.7rem}
+.logo{color:var(--text)}
+.logo .tile{width:2.25rem;height:2.25rem;border:none;border-radius:.6rem;font-size:1.15rem}
+.logo b{font-size:1.08rem}
+.themebtn{border:none;background:var(--surface2);color:var(--text);padding:.32rem .85rem;font-size:.9rem;min-height:2.5rem}
+.burger{color:var(--text);font-size:1.35rem}
+.mobilemenu{background:var(--surface);padding:.4rem 1.1rem .9rem}
+.mobilemenu button{color:var(--text);padding:.65rem .8rem}
+.mobilemenu button.on{background:var(--accent-bg);color:var(--accent)}
+/* hero: শিরোনাম সংযত */
+.hero{padding:.55rem 0 0}
+.hero .kicker{border:none;background:var(--accent-bg);color:var(--accent);padding:.12rem .8rem;font-size:.88rem}
+.hero h1{font-size:1.5rem!important;line-height:1.45;margin:.55rem 0 .3rem;color:var(--text)}
+.hero p.lead{font-size:1rem;line-height:1.75}
+.hero .row{margin-top:1rem!important}
+.hero .row .btn{flex:1 1 42%;justify-content:center}
+.btn{border:none;background:var(--surface);color:var(--text);box-shadow:var(--shadow);border-radius:.85rem;padding:.62rem 1.1rem;font-size:1rem;min-height:2.9rem}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.green{background:var(--accent);color:var(--on-accent)}
+.notice{border:none;border-radius:1rem;padding:.85rem 1rem;font-size:1rem;line-height:1.75;margin-top:1rem}
+/* কিতাবের তালিকা: দাগহীন আলাদা সারি */
+.klist{background:transparent;border:none;box-shadow:none;overflow:visible;display:grid;gap:.55rem;border-radius:0}
+.krow{border:none;background:var(--surface);border-radius:1rem;box-shadow:var(--shadow);padding:.8rem 1rem;gap:.85rem;min-height:3.6rem}
+.krow:hover{background:var(--surface)}
+.krow .num{width:2.3rem;height:2.3rem;border-radius:.65rem;font-size:1rem;background:var(--accent-bg);color:var(--accent)}
+.krow .kt b{font-size:1.05rem;color:var(--text)}
+.krow .kt span{font-size:.88rem;line-height:1.55}
+.krow .chev{font-size:1.2rem}
+.banner{border-radius:1.05rem;padding:1.1rem;box-shadow:var(--shadow)}
+.banner h2{font-size:1.3rem!important}
+.banner p{font-size:.98rem;line-height:1.7}
+.banner .bar-ar{font-size:1.4rem}
+.backbtn{border:none;background:var(--surface2);color:var(--text);box-shadow:none;border-radius:999px;padding:.42rem 1.05rem;font-size:.98rem;min-height:2.6rem}
+.crumb{font-size:.9rem}
+/* টুলবার ও চিপ: নরম আভা, চিৎকার-করা রং নয় */
+.toolbar{top:3.2rem;border-bottom:none;padding:.5rem 0;gap:.45rem}
+.qchip{width:2.4rem;height:2.4rem;border:none;background:var(--surface2);border-radius:.7rem;font-size:.98rem}
+.qchip.on{background:var(--accent);color:var(--on-accent)}
+.tgl{border:none;background:var(--surface2);padding:.32rem .85rem;font-size:.92rem;min-height:2.4rem}
+.tgl.on{background:var(--accent-bg);color:var(--accent)}
+.seg{border:none;background:var(--surface2);padding:.22rem}
+.seg button{padding:.28rem .95rem;font-size:.94rem;min-height:2.3rem}
+.pill{border:none;background:var(--surface2);padding:.42rem 1rem;font-size:.96rem;min-height:2.6rem}
+.pill.on,.pill.accent{background:var(--accent-bg);color:var(--accent)}
+.pill.plain{background:var(--surface2)}
+.chips.tight .pill{padding:.32rem .85rem;font-size:.92rem;min-height:2.4rem}
+.tag{font-size:.82rem;padding:.1rem .65rem}
+/* প্রশ্ন কার্ড: ইবারত বড়, অনুবাদ ও উত্তর অনুচ্ছেদে */
+.qbadge{background:var(--accent-bg);color:var(--accent);border-radius:.55rem;padding:.15rem .75rem;font-size:.95rem}
+.qcard h3.qtitle{font-size:1.14rem!important;margin-top:.55rem;color:var(--text)}
+.subq{margin-top:.5rem;font-size:1.02rem;line-height:1.8}
+.subq .lab{background:var(--surface2);color:var(--text);font-size:.9rem}
+.marksline{font-size:.88rem;margin-top:.4rem}
+.nass{border:none;border-radius:1rem;padding:.95rem 1.05rem;margin-top:.9rem}
+.nass .nlab{font-size:.9rem;color:var(--accent)}
+.nass .arabic{font-size:1.9rem;line-height:2.15;margin-top:.25rem}
+.nass .tarjuma{border-top:none;margin-top:.55rem;padding-top:0;font-size:1.02rem;line-height:1.85}
+.tarkib{border-radius:1rem;padding:.9rem 1.05rem;margin-top:.8rem}
+.tarkib ul{gap:.7rem;margin-top:.45rem}
+.tarkib li{border-top:none;padding-top:0;font-size:1rem;line-height:1.75}
+.tarkib .arabic{font-size:1.42rem;line-height:1.85}
+.mukhostho{border:none;border-radius:1rem;padding:.65rem 1rem;margin-top:.8rem;gap:.6rem}
+.mukhostho .arabic{font-size:1.5rem;line-height:1.85}
+.anshead{margin-top:1rem;gap:.5rem}
+.anspill{background:var(--surface2);color:var(--text);padding:.2rem .95rem;font-size:.96rem}
+ol.ans{margin-top:.65rem;padding-inline-start:1.45rem;font-size:1.03rem;line-height:1.9}
+ol.ans li+li{margin-top:.5rem}
+ol.ans li::marker{color:var(--accent)}
+.mone{border:none;border-radius:1rem;padding:.95rem 1.05rem;margin-top:.9rem}
+.mone h4{color:var(--accent)}
+.mone ul{font-size:1rem;line-height:1.85;margin-top:.35rem}
+.qfoot{border-top:none;margin-top:.9rem;padding-top:.35rem;gap:.5rem}
+.mark-known,.mark-weak{border:none;padding:.48rem 1.2rem;font-size:.98rem;min-height:2.7rem}
+/* তালিকা ও অন্যান্য অংশ: দাগের বদলে ফাঁক ও আভা */
+.search{border:none;background:var(--surface);box-shadow:var(--shadow);border-radius:.95rem;padding:.68rem 1rem;font-size:1.05rem}
+.search:focus{box-shadow:0 0 0 2px var(--accent)}
+.daygrid{gap:.45rem}
+.daybtn{border:none;background:var(--surface2);border-radius:.85rem;padding:.55rem .15rem;min-height:3.2rem}
+.daybtn.on{background:var(--accent);color:var(--on-accent)}
+.daybtn b{font-size:1.05rem}.daybtn span{font-size:.72rem}
+.examlist li{border-top:none;padding:.42rem 0;font-size:1rem;line-height:1.7}
+.marks li{font-size:.95rem;margin-top:.5rem}
+.marks .ml{width:7.9rem}
+ul.plain li{font-size:1rem;line-height:1.8}
+.boxline{border-radius:.8rem;padding:.55rem .85rem}
+.card .boxline{background:transparent;padding:.15rem 0}
+ol.chapters{font-size:1rem;line-height:1.85}
+.checklist{gap:.5rem}
+.checklist li{border-radius:.95rem;padding:.75rem .95rem;font-size:1rem;line-height:1.75}
+.checkline{border:none;border-radius:1rem;padding:.75rem 1rem;font-size:1rem;min-height:3rem}
+.acc{border:none;border-radius:1rem;background:var(--surface2);box-shadow:none}
+.acc>button.acc-head{padding:.8rem 1rem;font-size:1rem;min-height:3.2rem}
+.acc>button.acc-head:hover{background:transparent}
+.acc .acc-body{padding:0 .55rem .55rem}
+.acc .acc-body .qcard{background:transparent;box-shadow:none;padding:.35rem .55rem .85rem}
+.acc-list{gap:.55rem}
+.tier{margin-top:.9rem}
+.ikht{gap:.5rem}
+.irow{border:none;background:var(--surface2);border-radius:.95rem;padding:.8rem .95rem;font-size:.98rem;line-height:1.75}
+.words{gap:.5rem}
+.words li{border:none;border-radius:.95rem;padding:.7rem .95rem;box-shadow:none}
+.words .arabic{font-size:1.42rem;line-height:1.85}
+.defgrid{gap:.8rem}
+article.def.hl{box-shadow:0 0 0 2px var(--accent)}
+.dtable{border:none;border-radius:0;overflow:visible;display:grid;gap:.5rem}
+.drow{border:none;border-radius:.95rem;padding:.8rem .95rem;font-size:.98rem;line-height:1.75}
+.statgrid{grid-template-columns:repeat(3,1fr);gap:.5rem}
+.stat{border-radius:.95rem;padding:.75rem .4rem;font-size:.88rem;line-height:1.6}
+.stat b{font-size:1.3rem;color:var(--accent)}
+footer.site{border-top:none;padding:1.2rem 1.1rem 7rem;font-size:.92rem;line-height:1.75}
+/* নিচের নেভিগেশন: পরিষ্কার, হালকা */
+nav.bottom{background:var(--surface);box-shadow:0 -6px 20px rgba(29,42,35,.08)}
+nav.bottom button{color:var(--dim);font-size:.72rem;padding:.5rem .1rem .6rem;min-height:3.2rem}
+nav.bottom button .ic{font-size:1rem}
+nav.bottom button.on{color:var(--accent)}
+nav.bottom button.on .ic{color:var(--accent)}
 }
 @media print{header.top,nav.bottom,.toolbar,footer.site,.backbar{display:none}main{padding-bottom:1rem}}
 </style>
