@@ -403,16 +403,27 @@ ol.ans .ans-text{flex:1;min-width:0}
 .subq>.grow{flex:1;min-width:0}
 .words li{display:flex;gap:.6rem;align-items:flex-start}
 .words .grow{flex:1;min-width:0}
-.favitem{background:var(--surface);border:1px solid var(--border);border-radius:1.1rem;padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
-.favsrc{color:var(--dim);font-size:.93rem;font-weight:600}
-.favbody{margin-top:.55rem;font-size:1.06rem;line-height:1.8;overflow-wrap:break-word}
-.favbody p+p{margin-top:.45rem}
-.favgroup{margin-top:1.6rem}
+.favgrid{display:grid;gap:.7rem}
+@media(min-width:900px){.favgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1500px){.favgrid{grid-template-columns:repeat(3,1fr)}}
+.favitem{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:.85rem 1rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.45rem}
+.favsrc{color:var(--dim);font-size:.9rem;font-weight:600;line-height:1.5}
+.favtitle{font-size:1.1rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
+.favtitle.arabic{font-size:1.45rem;text-align:start}
+.favfoot{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:auto;padding-top:.3rem}
+.favfoot .btn{padding:.42rem 1.05rem;font-size:.97rem;min-height:2.6rem}
+.favfoot .pill{padding:.42rem .95rem;font-size:.93rem;min-height:2.6rem}
+.resumecard{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;background:var(--accent-bg);border:1px solid var(--accent);border-radius:1.05rem;padding:.95rem 1.1rem;margin-top:1.1rem}
+.resumecard .grow{flex:1;min-width:12rem}
+.resumecard b{font-size:1.08rem}
+.resumecard .where{color:var(--dim);font-size:.97rem;line-height:1.6}
 @media(max-width:900px){
  .favbtn{width:2.6rem;height:2.6rem;min-height:2.6rem}
  .favbtn.small{width:2.45rem;height:2.45rem;min-height:2.45rem}
- .favitem{border:none;border-radius:1.05rem;padding:1rem 1.05rem}
- .favbody{font-size:1.02rem;line-height:1.85}
+ .favitem{border:none;border-radius:1rem;padding:.85rem .95rem}
+ .favtitle{font-size:1.05rem}
+ .resumecard{border:none}
+ .resumecard .btn{flex:1 1 100%;justify-content:center}
  nav.bottom .inner{grid-template-columns:repeat(6,1fr)}
  nav.bottom button{font-size:.72rem}
 }
@@ -2348,8 +2359,9 @@ var IKHT_CARD={"আমিন":"m1-26-3","রাফউল ইয়াদাই�
 
 /* progress + theme (localStorage) */
 var PKEY="taakmil-gh-progress-v1";
-var progress={cards:{},defs:{},days:{},checks:{},favs:{}};
-try{var saved=JSON.parse(localStorage.getItem(PKEY)||"null");if(saved&&typeof saved==="object"){progress.cards=saved.cards||{};progress.defs=saved.defs||{};progress.days=saved.days||{};progress.checks=saved.checks||{};progress.favs=saved.favs||{};}}catch(e){}
+var progress={cards:{},defs:{},days:{},checks:{},favs:{},resume:{pages:{},sections:{},last:null}};
+try{var saved=JSON.parse(localStorage.getItem(PKEY)||"null");if(saved&&typeof saved==="object"){progress.cards=saved.cards||{};progress.defs=saved.defs||{};progress.days=saved.days||{};progress.checks=saved.checks||{};progress.favs=saved.favs||{};
+  if(saved.resume&&typeof saved.resume==="object"){progress.resume.pages=saved.resume.pages||{};progress.resume.sections=saved.resume.sections||{};progress.resume.last=saved.resume.last||null;}}}catch(e){}
 Object.keys(progress.cards).forEach(function(k){if(progress.cards[k]==="weak")delete progress.cards[k];});
 Object.keys(progress.defs).forEach(function(k){if(progress.defs[k]==="weak")delete progress.defs[k];});
 function saveProgress(){try{localStorage.setItem(PKEY,JSON.stringify(progress));}catch(e){}}
@@ -2380,8 +2392,79 @@ function knownCount(){return CARDS.filter(function(c){return progress.cards[c.id
 function kitabStats(id){var list=CARDS.filter(function(c){return c.kitab===id;});
   return{total:list.length,known:list.filter(function(c){return progress.cards[c.id]==="known";}).length};}
 
+/* ===== পড়া মনে রাখা: প্রতি পেজে যতদূর স্ক্রল করে পড়া হয়েছে, আবার গেলে সেখান থেকেই খুলবে ===== */
+function pageLabel(){
+  if(state.view==="home")return state.lessonOpen?("দিন "+bn(state.day)+" জানুয়ারির পাঠ"):"হোম";
+  if(state.view==="kitab")return kitabName(state.kitab);
+  if(state.view==="questions")return kitabName(state.kitab)+" · "+bnYear(state.year)+" সালের প্রশ্ন";
+  if(state.view==="summary")return kitabName(state.summaryKitab)+" · সামারি";
+  if(state.view==="suggestion"){
+    if(state.sugOpen){var cid=state.sugOpen.split(":").pop(),c=cardById(cid);
+      return "সাজেশন"+(c?" · "+c.topic:"");}
+    return "সাজেশন";
+  }
+  if(state.view==="analysis")return "বিশ্লেষণ";
+  if(state.view==="defs")return "সংজ্ঞা";
+  if(state.view==="words")return "কঠিন শব্দ";
+  if(state.view==="library")return "লাইব্রেরী";
+  if(state.view==="favorites")return "★ ফেভারিট";
+  return state.view;
+}
+function isReadingPage(){
+  return state.view==="kitab"||state.view==="questions"||state.view==="summary"||
+    state.view==="suggestion"||state.view==="analysis"||state.view==="defs"||state.view==="words"||
+    (state.view==="home"&&state.lessonOpen);
+}
+var resumeGuard=false,resumeGuardTimer=null,resumeSaveTimer=null;
+function guardResume(ms){
+  resumeGuard=true;
+  if(resumeGuardTimer)clearTimeout(resumeGuardTimer);
+  resumeGuardTimer=setTimeout(function(){resumeGuard=false;},ms||650);
+}
+function queueResumeSave(){
+  if(resumeSaveTimer)return;
+  resumeSaveTimer=setTimeout(function(){resumeSaveTimer=null;saveProgress();},400);
+}
+function recordResume(y,force){
+  if(resumeGuard&&!force)return;
+  var hash=routeHash(),label=pageLabel(),reading=isReadingPage();
+  y=Math.max(0,Math.round(y));
+  if(state.view==="home"&&!state.lessonOpen){
+    var lessonEl=document.getElementById("todayLesson");
+    if(!lessonEl)return;
+    var lessonTop=lessonEl.getBoundingClientRect().top+window.scrollY;
+    if(y<=lessonTop+150)return;
+    hash="#/home/day/"+state.day;
+    label="দিন "+bn(state.day)+" জানুয়ারির পাঠ";reading=true;
+  }
+  progress.resume.pages[hash]={y:y,t:Date.now(),label:label};
+  progress.resume.sections[state.view]=hash;
+  if(reading&&y>240)progress.resume.last={hash:hash,y:y,label:label,t:Date.now()};
+  if(force)saveProgress();else queueResumeSave();
+}
+function noteArrival(hash,y){
+  progress.resume.sections[state.view]=hash;
+  if(isReadingPage()&&y>240){
+    progress.resume.last={hash:hash,y:Math.round(y),label:pageLabel(),t:Date.now()};
+    saveProgress();
+  }
+}
+function savedScrollFor(hash){
+  var pg=progress.resume.pages[hash];
+  return pg&&typeof pg.y==="number"?pg.y:null;
+}
+var resumeTick=false;
+window.addEventListener("scroll",function(){
+  if(resumeTick)return;resumeTick=true;
+  var run=function(){resumeTick=false;recordResume(window.scrollY,false);};
+  if(window.requestAnimationFrame)requestAnimationFrame(run);else run();
+},{passive:true});
+window.addEventListener("pagehide",function(){recordResume(window.scrollY,true);});
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="hidden")recordResume(window.scrollY,true);
+});
+
 /* ===== ফেভারিট (★ সেভ): যেকোনো প্রশ্ন, অংশ, সংজ্ঞা, শব্দ, বিষয় — এক জায়গায় জমা, পরীক্ষার আগের রাতে এক নজরে ===== */
-var favOpen={};
 function favCount(){return Object.keys(progress.favs||{}).length;}
 function isFav(key){return !!(progress.favs&&progress.favs[key]);}
 function favBtn(key,label,small){
@@ -2530,31 +2613,30 @@ function favResolve(key){
   return null;
 }
 function favItems(){
-  return Object.keys(progress.favs||{}).map(favResolve).filter(Boolean)
-    .sort(function(a,b){return a.savedAt-b.savedAt;});
+  /* সবশেষে যেটা সেভ করা হয়েছে সেটা সবার ওপরে — নতুন থেকে পুরনো */
+  return Object.keys(progress.favs||{}).map(function(k,i){
+      var it=favResolve(k);if(it)it._idx=i;return it;
+    }).filter(Boolean)
+    .sort(function(a,b){return (b.savedAt-a.savedAt)||(b._idx-a._idx);});
 }
 function favItemHTML(it){
-  var open=!!favOpen[it.key];
+  /* সংক্ষিপ্ত কার্ড: শুধু নাম, উৎস আর মূল পেজে যাওয়ার বাটন — বিস্তারিত উত্তর মূল পেজেই */
   var h='<article class="favitem"><div class="favline"><div class="grow">';
-  h+='<span class="tag gold">'+esc(it.type)+'</span> <span class="favsrc">'+esc(it.source)+"</span>";
-  h+='<h3 style="margin-top:.45rem"'+(it.arabicTitle?' class="arabic" lang="ar"':"")+">"+esc(it.title)+"</h3></div>";
-  h+=favBtn(it.key,it.title)+"</div>";
-  h+='<div class="favbody">'+String(it.body||"").split("\n").filter(Boolean).map(function(line){
-    return "<p>"+richText(line)+"</p>";}).join("")+"</div>";
-  h+='<div class="row" style="margin-top:.85rem">';
-  if(it.cardId)h+='<button type="button" class="btn" data-act="favopen" data-favkey="'+esc(it.key)+'" aria-expanded="'+open+'">'+(open?"বিস্তারিত লুকান":"বিস্তারিত উত্তর দেখুন")+"</button>";
-  h+='<button type="button" class="btn primary" data-act="favgo" data-favkey="'+esc(it.key)+'">মূল জায়গায় যান</button>';
+  h+='<span class="tag gold">'+esc(it.type)+'</span> <span class="favsrc">'+esc(it.source)+"</span></div>";
+  h+=favBtn(it.key,it.title,true)+"</div>";
+  h+='<h3 class="favtitle'+(it.arabicTitle?" arabic":"")+'"'+(it.arabicTitle?' lang="ar"':"")+">"+esc(it.title)+"</h3>";
+  h+='<div class="favfoot">';
+  h+='<button type="button" class="btn primary" data-act="favgo" data-favkey="'+esc(it.key)+'">মূল পেজে যান</button>';
   h+='<button type="button" class="pill" data-act="fav" data-favkey="'+esc(it.key)+'">★ বাদ দিন</button></div>';
-  if(open&&it.cardId){var c=cardById(it.cardId);if(c)h+='<div style="margin-top:1rem">'+cardHTML(c,null,"fav")+"</div>";}
   return h+"</article>";
 }
 function favoritesHTML(){
   var items=favItems();
   var h='<div class="stack">'+backBtnHTML("home")+'<section class="hero" style="padding-top:.4rem"><span class="kicker">★ ফেভারিট</span>';
   h+='<h1 style="font-size:clamp(1.8rem,3.5vw,2.5rem)">সেভ করা সব, এক জায়গায়</h1>';
-  h+='<p class="lead">যেকোনো প্রশ্ন, প্রশ্নের অংশ, সংজ্ঞা, শব্দ বা বিষয়ের পাশের ☆ তারায় চাপ দিলেই সেটা এখানে জমা হবে। পরীক্ষার আগের রাতে শুধু আগামীকালের কিতাবটা বেছে নিয়ে এক নজরে পড়ে ফেলুন। মোট সেভ: <b>'+bn(items.length)+'টি</b> — এই ব্রাউজারেই থাকে, পেজ বন্ধ করে খুললেও মুছবে না।</p></section>';
+  h+='<p class="lead">সেভ করা সব ছোট ছোট কার্ডে সাজানো — সবশেষে যেটা সেভ করেছেন সেটা সবার ওপরে। কার্ডের “মূল পেজে যান” চাপলেই সেই প্রশ্ন বা অংশের জায়গায় পৌঁছে যাবেন, বিস্তারিত উত্তর সেখানেই পড়ুন। মোট সেভ: <b>'+bn(items.length)+'টি</b> — এই ব্রাউজারেই থাকে, পেজ বন্ধ করে খুললেও মুছবে না।</p></section>';
   if(!items.length){
-    h+='<section class="card"><h3>এখনো কিছু সেভ করেননি</h3><p class="dim" style="margin-top:.5rem">পড়ার সময় যেটা গুরুত্বপূর্ণ বা কঠিন লাগবে, তার পাশের ☆ তারায় চাপ দিন — পুরো প্রশ্ন, উত্তরের একটা অংশ, সংজ্ঞা, কঠিন শব্দ, মাগাযী, যেকোনো বিষয়। সেভ করা জিনিস কিতাব ও ধরন অনুযায়ী ভাগ হয়ে এখানে তালিকা আকারে জমা হবে।</p>';
+    h+='<section class="card"><h3>এখনো কিছু সেভ করেননি</h3><p class="dim" style="margin-top:.5rem">পড়ার সময় যেটা গুরুত্বপূর্ণ বা কঠিন লাগবে, তার পাশের ☆ তারায় চাপ দিন — পুরো প্রশ্ন, উত্তরের একটা অংশ, সংজ্ঞা, কঠিন শব্দ, মাগাযী, যেকোনো বিষয়। সেভ করা জিনিস এখানে ছোট কার্ড আকারে জমা হবে — নতুনটা সবার ওপরে, “মূল পেজে যান” চাপলেই সেই জায়গায় পৌঁছাবেন।</p>';
     h+='<div class="row" style="margin-top:1rem"><button type="button" class="btn primary" data-act="nav" data-view="library">লাইব্রেরীতে যান</button><button type="button" class="btn" data-act="nav" data-view="suggestion">সাজেশন পড়ুন</button></div></section></div>';
     return h;
   }
@@ -2579,19 +2661,7 @@ function favoritesHTML(){
   var shown=items.filter(function(it){
     return (state.favFilter==="all"||it.kitab===state.favFilter)&&(state.favType==="all"||it.type===state.favType);});
   if(!shown.length)h+='<p class="card" style="font-size:1.08rem">এই ফিল্টারে কিছু নেই — অন্য কিতাব বা “সব কিতাব” বেছে নিন।</p>';
-  var groups=[];
-  if(state.favFilter==="all"){
-    KITABS.forEach(function(k){var g=shown.filter(function(it){return it.kitab===k.id;});
-      if(g.length)groups.push([k.name+" · পরীক্ষা "+k.examDate,g]);});
-    var og=shown.filter(function(it){return it.kitab==="other";});
-    if(og.length)groups.push(["সংজ্ঞা, শব্দ ও অন্যান্য",og]);
-  }else{
-    groups.push([state.favFilter==="other"?"সংজ্ঞা, শব্দ ও অন্যান্য":kitabName(state.favFilter),shown]);
-  }
-  groups.forEach(function(g){
-    h+='<section class="favgroup"><h2>'+esc(g[0])+' <span class="tag gold">'+bn(g[1].length)+'টি</span></h2>';
-    h+='<div class="stack-sm" style="margin-top:.9rem">'+g[1].map(favItemHTML).join("")+"</div></section>";
-  });
+  else h+='<div class="favgrid">'+shown.map(favItemHTML).join("")+"</div>";
   return h+backBtnHTML("home")+"</div>";
 }
 
@@ -2782,6 +2852,12 @@ function homeHTML(){
   h+='<h1>দশ কিতাবের প্রস্তুতি,<br>সহজ বাংলায় ধাপে ধাপে</h1></div></div>';
   h+='<p class="lead">প্রতিটি প্রশ্নে হরকতসহ ইবারত, তরজমা, শব্দ ও তারকিব, তারপর সংক্ষিপ্ত ও পরিপূর্ণ উত্তর — বোর্ডের ধাঁচে সাজানো। কার্ড পেরেছেন '+bn(knownCount())+"/"+bn(CARDS.length)+'টি, ★ ফেভারিটে সেভ করেছেন '+bn(favCount())+'টি।</p>';
   h+='<div class="row" style="margin-top:1.1rem"><button type="button" class="btn primary" data-act="gotoday">আজকের পাঠ পড়ুন</button><button type="button" class="btn" data-act="nav" data-view="library">লাইব্রেরী</button><button type="button" class="btn green" data-act="nav" data-view="suggestion">সাজেশন ও উত্তর</button><button type="button" class="btn" data-act="nav" data-view="analysis">বিশ্লেষণ</button><button type="button" class="btn" data-act="nav" data-view="favorites">★ ফেভারিট'+(favCount()?" ("+bn(favCount())+")":"")+"</button></div>";
+  var lastRead=progress.resume.last;
+  if(lastRead&&lastRead.hash&&lastRead.hash!=="#/home"&&lastRead.y>240){
+    h+='<div class="resumecard"><div class="grow"><b>যেখানে থেমেছিলেন, সেখান থেকে পড়ুন</b>'+
+       '<p class="where">শেষ পড়া: '+esc(lastRead.label||"")+'</p></div>'+
+       '<button type="button" class="btn primary" data-act="resume">▶ সেখান থেকে পড়ুন</button></div>';
+  }
   h+='<p class="notice"><b>অফিসিয়াল রুটিন ২০২৭:</b> ২৪ জানুয়ারি তিরমিযী ১ম থেকে ২ ফেব্রুয়ারি মুয়াত্তা পর্যন্ত (২৯ জানুয়ারি শুক্রবার মুসলিম ২য়, সকাল ৮টা–সাড়ে ১১টা)। পড়ার ছকও এই ক্রমেই সাজানো।</p></section>';
   h+='<div class="home-grid"><section><h2>কিতাবসমূহ</h2><p class="dim" style="margin:.35rem 0 .9rem">পরীক্ষার ক্রম অনুযায়ী — কিতাবে চাপ দিলে সালভিত্তিক প্রশ্ন, সামারি ও আপনার অগ্রগতি খুলবে।</p>'+kitabRowsHTML()+'</section>';
   h+='<div class="stack"><section class="card"><h3>জানুয়ারির পরিকল্পনা</h3><p class="small dim" style="margin-top:.3rem">১–১৫ জানুয়ারি মূল পড়া, ১৬–২০ দ্বিতীয় চক্কর, ২১–২৩ ফাইনাল রিভিশন। দিনে চাপ দিলে সেই দিনের পাঠ নিচে খুলবে।</p>'+planHTML()+'</section>';
@@ -3008,11 +3084,11 @@ function render(keepScroll){
     state.view==="questions"?questionsHTML():state.view==="suggestion"?suggestionHTML():state.view==="analysis"?analysisHTML():state.view==="summary"?summaryHTML():
     state.view==="defs"?defsHTML():state.view==="words"?wordsHTML():state.view==="favorites"?favoritesHTML():homeHTML();
   bindInputs();
-  if(keepScroll)window.scrollTo(0,y);
+  if(keepScroll)jumpTo(y);
 }
 /* hash routing: প্রতিটি ভিউয়ের নিজস্ব ঠিকানা, ব্রাউজার ব্যাক/ফরোয়ার্ডে স্ক্রলসহ ফেরা */
 var entrySeq=0,currentEntry=0,currentDepth=0,scrollMap={},lastHash="";
-function saveScroll(){scrollMap[currentEntry]=window.scrollY;}
+function saveScroll(){scrollMap[currentEntry]=window.scrollY;recordResume(window.scrollY,true);}
 function routeHash(){
   if(state.view==="home")return state.lessonOpen?"#/home/day/"+state.day:"#/home";
   if(state.view==="kitab")return "#/kitab/"+state.kitab;
@@ -3057,14 +3133,19 @@ function setStateFromRoute(r){
   if(r.summaryKitab)state.summaryKitab=r.summaryKitab;
   state.sugOpen=r.sugOpen||"";state.anaOpen=r.anaOpen||"";
 }
+function jumpTo(y){
+  try{window.scrollTo({top:y,left:0,behavior:"instant"});}
+  catch(e){window.scrollTo(0,y);}
+}
 function scrollAfter(opts){
   opts=opts||{};
   if(opts.scrollToId){var el=document.getElementById(opts.scrollToId);
     if(el){el.scrollIntoView({behavior:opts.smooth?"smooth":"auto",block:"start"});if(opts.after)opts.after();return;}}
   var y=(opts.keepY!=null)?opts.keepY:0;
-  window.scrollTo(0,y);
-  if(window.requestAnimationFrame)requestAnimationFrame(function(){window.scrollTo(0,y);});
-  if(opts.after)opts.after();
+  jumpTo(y);
+  if(opts.after){
+    if(window.requestAnimationFrame)requestAnimationFrame(opts.after);else opts.after();
+  }else if(window.requestAnimationFrame)requestAnimationFrame(function(){jumpTo(y);});
 }
 function defaultScrollOpts(){
   if(state.view==="home"&&state.lessonOpen)return{scrollToId:"todayLesson"};
@@ -3074,8 +3155,12 @@ function defaultScrollOpts(){
 }
 function applyRoute(r,savedY){
   setStateFromRoute(r);
+  guardResume();
   render(false);
-  if(savedY!=null)scrollAfter({keepY:savedY});else scrollAfter(defaultScrollOpts());
+  if(savedY!=null){scrollAfter({keepY:savedY});noteArrival(routeHash(),savedY);return;}
+  var hash=routeHash(),saved=savedScrollFor(hash);
+  if(hash!=="#/home"&&saved!=null&&saved>0){scrollAfter({keepY:saved});noteArrival(hash,saved);}
+  else scrollAfter(defaultScrollOpts());
 }
 function pushEntry(hash){
   entrySeq++;currentEntry=entrySeq;currentDepth++;lastHash=hash;
@@ -3090,8 +3175,35 @@ function go(view,opts){
   state.lessonOpen=(view==="home"&&!!opts.lesson);
   var hash=routeHash();
   if(hash!==location.hash)pushEntry(hash);else lastHash=hash;
+  guardResume();
   render(false);
-  scrollAfter(opts.scrollToId||opts.keepY!=null||opts.after?opts:{});
+  var explicit=opts.scrollToId||opts.keepY!=null||opts.after;
+  if(opts.lessonResume){
+    /* দিনের পাঠ আবার খুললে যতদূর পড়া হয়েছিল সেখান থেকে, না হলে পাঠের শুরুতে */
+    var savedDay=savedScrollFor(hash);
+    if(savedDay!=null&&savedDay>0){scrollAfter({keepY:savedDay});noteArrival(hash,savedDay);}
+    else scrollAfter({scrollToId:"todayLesson",smooth:true});
+  }else if(explicit){
+    scrollAfter(opts);
+    if(opts.keepY!=null)noteArrival(hash,opts.keepY);
+  }else{
+    /* এই পেজে আগে যতদূর পড়া হয়েছিল, ঠিক সেখান থেকেই খুলবে */
+    var saved=savedScrollFor(hash);
+    if(hash!=="#/home"&&saved!=null&&saved>0){scrollAfter({keepY:saved});noteArrival(hash,saved);}
+    else{scrollAfter({});noteArrival(hash,0);}
+  }
+}
+function navGo(view){
+  /* সাজেশন/বিশ্লেষণ ট্যাবে ফিরলে শেষ খোলা বিষয়টাই আবার খুলবে, পড়ার জায়গাসহ */
+  if(view==="suggestion"||view==="analysis"){
+    var hash=progress.resume.sections[view];
+    if(hash&&hash.indexOf("/open/")>=0){
+      var r=parseRoute(hash);
+      if(r){go(view,{sugOpen:r.sugOpen||"",anaOpen:r.anaOpen||"",
+        keepY:savedScrollFor(hash)!=null?savedScrollFor(hash):0});return;}
+    }
+  }
+  go(view);
 }
 window.addEventListener("popstate",function(e){
   saveScroll();
@@ -3127,7 +3239,7 @@ document.getElementById("logoBtn").addEventListener("click",function(){go("home"
 document.getElementById("burger").addEventListener("click",function(){state.menuOpen=!state.menuOpen;render(true);});
 ["mainnav","mobilemenu","bottomnav"].forEach(function(id){
   document.getElementById(id).addEventListener("click",function(e){
-    var b=e.target.closest("button[data-nav]");if(!b)return;go(b.dataset.nav);
+    var b=e.target.closest("button[data-nav]");if(!b)return;navGo(b.dataset.nav);
   });
 });
 document.getElementById("app").addEventListener("click",function(e){
@@ -3142,7 +3254,6 @@ document.getElementById("app").addEventListener("click",function(e){
   }
   if(act==="favfilter"){state.favFilter=b.dataset.id;render(true);return;}
   if(act==="favtype"){state.favType=b.dataset.id;render(true);return;}
-  if(act==="favopen"){favOpen[b.dataset.favkey]=!favOpen[b.dataset.favkey];render(true);return;}
   if(act==="favgo"){
     var it=favResolve(b.dataset.favkey);if(!it)return;
     if(it.cardId){
@@ -3153,15 +3264,24 @@ document.getElementById("app").addEventListener("click",function(e){
       if(fc){state.kitab=fc.kitab;state.year=fc.year;
         go("questions",{after:function(){
           var el=document.getElementById("card-q:"+fc.id);
-          if(el){el.scrollIntoView({behavior:"auto",block:"start"});el.style.boxShadow="0 0 0 3px var(--gold)";setTimeout(function(){el.style.boxShadow="";},2500);}
+          if(el){el.scrollIntoView({behavior:"instant",block:"start"});el.style.boxShadow="0 0 0 3px var(--gold)";setTimeout(function(){el.style.boxShadow="";},2500);}
         }});return;}
     }
     if(it.defId){state.defSearch="";state.highlightDef=it.defId;state.revealed[it.defId]=true;
       go("defs",{scrollToId:"def-"+it.defId});return;}
-    if(it.wordIdx!=null){state.wordSearch=WORDS[it.wordIdx].meaning;go("words");return;}
+    if(it.wordIdx!=null){state.wordSearch=WORDS[it.wordIdx].meaning;go("words",{keepY:0});return;}
     if(it.anaOpen){go("analysis",{anaOpen:it.anaOpen,scrollToId:"acc-"+it.anaOpen});return;}
-    if(it.summaryKitab){state.summaryKitab=it.summaryKitab;go("summary");return;}
-    if(it.view){go(it.view);return;}
+    var favKey=b.dataset.favkey;
+    var toFavSpot=function(){
+      var el=document.querySelector('[data-favkey="'+favKey.replace(/"/g,"")+'"]');
+      if(el){el.scrollIntoView({behavior:"instant",block:"center"});
+        var box=el.closest(".acc,.irow,.card,li,section")||el;
+        box.style.boxShadow="0 0 0 3px var(--gold)";
+        setTimeout(function(){box.style.boxShadow="";},2500);}
+      else jumpTo(0);
+    };
+    if(it.summaryKitab){state.summaryKitab=it.summaryKitab;go("summary",{after:toFavSpot});return;}
+    if(it.view){go(it.view,{after:toFavSpot});return;}
     go("home");return;
   }
 
@@ -3173,6 +3293,7 @@ document.getElementById("app").addEventListener("click",function(e){
   if(act==="sugback"){
     if(state.view==="suggestion"&&currentDepth>0){history.back();return;}
     var skey=b.dataset.key;state.sugOpen="";
+    progress.resume.sections.suggestion="#/suggestion";saveProgress();
     if(state.view==="suggestion"){lastHash="#/suggestion";
       try{history.replaceState({e:currentEntry,d:currentDepth},"","#/suggestion");}catch(e){}}
     render(false);
@@ -3180,12 +3301,23 @@ document.getElementById("app").addEventListener("click",function(e){
     if(sel)sel.scrollIntoView({behavior:"smooth",block:"start"});
     return;
   }
-  if(act==="gotoday"){go("home",{lesson:true,scrollToId:"todayLesson",smooth:true});return;}
+  if(act==="resume"){
+    var lr=progress.resume.last;if(!lr||!lr.hash)return;
+    var rr=parseRoute(lr.hash);if(!rr)return;
+    if(rr.day)state.day=rr.day;
+    if(rr.kitab)state.kitab=rr.kitab;
+    if(rr.year)state.year=rr.year;
+    if(rr.summaryKitab)state.summaryKitab=rr.summaryKitab;
+    go(rr.view,{lesson:!!rr.lessonOpen,sugOpen:rr.sugOpen||"",anaOpen:rr.anaOpen||"",
+      keepY:savedScrollFor(lr.hash)!=null?savedScrollFor(lr.hash):(lr.y||0)});
+    return;
+  }
+  if(act==="gotoday"){if(todayStudy)state.day=todayStudy;go("home",{lesson:true,lessonResume:true});return;}
   if(act==="openkitab"){state.kitab=b.dataset.id;go("kitab");return;}
   if(act==="openquestions"){state.kitab=b.dataset.id;state.year=Number(b.dataset.year);go("questions");return;}
   if(act==="summary"){state.summaryKitab=b.dataset.id;go("summary");return;}
   if(act==="day"){state.day=Number(b.dataset.day);
-    go("home",{lesson:true,scrollToId:"todayLesson",smooth:true});return;}
+    go("home",{lesson:true,lessonResume:true});return;}
   if(act==="g"){G[b.dataset.key]=!G[b.dataset.key];
     if(b.dataset.key==="answer")Object.keys(cardUI).forEach(function(k){cardUI[k].answer=G.answer;});
     render(true);return;}
@@ -3229,6 +3361,7 @@ document.getElementById("app").addEventListener("click",function(e){
   if(act==="anaback"){
     if(currentDepth>0){history.back();return;}
     var bkey=b.dataset.key;state.anaOpen="";lastHash="#/analysis";
+    progress.resume.sections.analysis="#/analysis";saveProgress();
     try{history.replaceState({e:currentEntry,d:currentDepth},"","#/analysis");}catch(e){}
     render(false);
     var ael=document.getElementById("acc-"+bkey);
@@ -3257,16 +3390,16 @@ document.getElementById("app").addEventListener("click",function(e){
     state.kitab=b.dataset.kitab;state.year=Number(b.dataset.year);
     go("questions",{after:function(){
       var el=document.getElementById("card-q:"+b.dataset.id);
-      if(el){el.scrollIntoView({behavior:"auto",block:"start"});el.style.boxShadow="0 0 0 3px var(--accent)";setTimeout(function(){el.style.boxShadow="";},2500);}
+      if(el){el.scrollIntoView({behavior:"instant",block:"start"});el.style.boxShadow="0 0 0 3px var(--accent)";setTimeout(function(){el.style.boxShadow="";},2500);}
     }});
     return;
   }
-  if(act==="sumkitab"){state.summaryKitab=b.dataset.id;go("summary",{keepY:window.scrollY});return;}
+  if(act==="sumkitab"){state.summaryKitab=b.dataset.id;go("summary");return;}
   if(act==="defjump"){
     state.highlightDef=b.dataset.id;state.revealed[b.dataset.id]=true;
     document.getElementById("defsBody").innerHTML=defsBodyHTML();
     var el2=document.getElementById("def-"+b.dataset.id);
-    if(el2)el2.scrollIntoView({behavior:"auto",block:"start"});
+    if(el2)el2.scrollIntoView({behavior:"instant",block:"start"});
     return;
   }
   if(act==="defreveal"){state.revealed[b.dataset.id]=true;document.getElementById("defsBody").innerHTML=defsBodyHTML();return;}
@@ -3275,10 +3408,17 @@ document.getElementById("app").addEventListener("click",function(e){
 applyTheme();
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 setStateFromRoute(parseRoute(location.hash)||{view:"home"});
+if(state.view==="home"&&progress.resume.sections.summary){
+  var sumRoute=parseRoute(progress.resume.sections.summary);
+  if(sumRoute&&sumRoute.summaryKitab)state.summaryKitab=sumRoute.summaryKitab;
+}
 lastHash=routeHash();
 try{history.replaceState({e:0,d:0},"",lastHash);}catch(e){}
+guardResume();
 render(false);
-scrollAfter(defaultScrollOpts());
+var initSaved=savedScrollFor(lastHash);
+if(lastHash!=="#/home"&&initSaved!=null&&initSaved>0)scrollAfter({keepY:initSaved});
+else scrollAfter(defaultScrollOpts());
 </script>
 </body>
 </html>
