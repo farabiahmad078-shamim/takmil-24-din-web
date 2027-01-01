@@ -2216,12 +2216,12 @@ function anaCardAcc(key,label,count,cardId){
 }
 /* ইনফোগ্রাফিক: মাগাযী টাইমলাইন, সৈন্য-তুলনা বার, নম্বর-ডোনাট, অধ্যায় হিট-বার (inline SVG/CSS) */
 function magTimelineHTML(){
-  var h='<div class="info"><h4>এক নজরে মাগাযী — ২ হিজরি থেকে ৯ হিজরি</h4><p class="dim small" style="margin-top:.25rem">গাযওয়ায় চাপ দিলে সেই গাযওয়ার বিস্তারিত কার্ড খুলবে — যেখানে দুই পক্ষের সৈন্য-সংখ্যা জানা, সেখানে তুলনা-বারসহ।</p><div class="tl">';
+  var h='<div class="info"><h4>এক নজরে মাগাযী — ২ হিজরি থেকে ৯ হিজরি</h4><p class="dim small" style="margin-top:.25rem"><b>বৃত্তের সংখ্যা = হিজরি সাল</b> (সিরিয়াল নম্বর নয়)। গাযওয়ায় চাপ দিলে সেই গাযওয়ার বিস্তারিত কার্ড খুলবে — যেখানে দুই পক্ষের সৈন্য-সংখ্যা জানা, সেখানে তুলনা-বারসহ।</p><div class="tl">';
   MAGHAZI.forEach(function(m,i){
     var parts=m.year.split(", ");
-    h+='<button type="button" data-act="magjump" data-key="mag'+i+'" aria-label="'+esc(m.name)+", "+esc(m.year)+' — বিস্তারিত দেখুন"><span class="dot">'+esc(parts[0].split(" ")[0])+'</span><span class="tn">'+esc(m.name.split(" (")[0])+'</span><span class="ty">'+esc(parts[0])+"<br>"+esc(parts[1]||"")+"</span></button>";
+    h+='<button type="button" data-act="magjump" data-key="mag'+i+'" aria-label="'+esc(m.name)+", "+esc(m.year)+' — বিস্তারিত দেখুন"><span class="dot">'+esc(parts[0].split(" ")[0])+'</span><span class="tn">'+esc(m.name.split(" (")[0])+'</span><span class="ty"><b style="color:var(--accent)">'+esc(parts[0])+"</b><br>"+esc(parts[1]||"")+"</span></button>";
   });
-  return h+"</div></div>";
+  return h+'</div><p class="dim small" style="margin-top:.7rem">১ হিজরিতে বড় কোনো যুদ্ধ হয়নি, তাই টাইমলাইন শুরু ২ হিজরি (বদর) থেকে। ৪ হিজরিতেও বড় গাযওয়া হয়নি (ওই বছর বনু নাযীর অভিযান), তাই ৩ হিজরির (উহুদ) পর সরাসরি ৫ হিজরি (খন্দক)।</p></div>';
 }
 function magInfoHTML(m){
   var h='<div class="chiprow"><span class="infochip">সন · '+esc(m.year)+'</span><span class="infochip">📍 '+esc(m.place)+'</span><span class="resbadge '+(m.resKind||"")+'">'+esc(m.resShort)+"</span></div>";
