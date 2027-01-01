@@ -552,6 +552,14 @@ li[id],.favline[id],.hrow[id],.boxline[id],section[id],.words li[id]{scroll-marg
  .sresult .stitle{font-family:"SolaimanLipi","Tiro Bangla",serif;font-size:1.06rem}
  .sgroup>h3{font-size:1.12rem}
 }
+/* সংখ্যা স্পষ্ট পড়া: ছোট বৃত্ত/ব্যাজে মোটা ফন্টে বাংলা সংখ্যার ভেতরের ফাঁক ভরে উল্টো মনে হয় —
+   তাই সংখ্যাবাহী জায়গাগুলোতে খোলা আকৃতির Noto Serif Bengali, সোজা (ltr) ও একটু বড় */
+.tl .dot,.krow .num,.qchip,.qbadge,.anspill,.stat b,.daybtn b,.vs .vnum,.heat .hnum,.dlegend .dl b,.sug20-count,.donut text{font-family:"Noto Serif Bengali","Hind Siliguri",serif;direction:ltr;unicode-bidi:isolate}
+.tl .dot{width:2.4rem;height:2.4rem;font-size:1.22rem;font-weight:700;line-height:1;padding-bottom:.08rem}
+.tl:before{top:1.14rem}
+@media(max-width:900px){
+ .tl .dot{width:2.3rem;height:2.3rem;font-size:1.18rem}
+}
 @media print{header.top,nav.bottom,.toolbar,footer.site,.backbar,.favbtn{display:none}main{padding-bottom:1rem}}
 </style>
 </head>
